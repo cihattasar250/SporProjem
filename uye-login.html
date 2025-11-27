@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Giriş - Spor Proje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-login:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            text-align: left;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .test-info {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .test-info h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .test-info p {
+            margin-bottom: 5px;
+        }
+
+        .test-info code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Autocomplete popup'ını gizle */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #333 !important;
+        }
+
+        /* Autocomplete dropdown'ını gizle */
+        input::-webkit-contacts-auto-fill-button,
+        input::-webkit-credentials-auto-fill-button {
+            visibility: hidden;
+            display: none !important;
+            pointer-events: none;
+            height: 0;
+            width: 0;
+            margin: 0;
+        }
+
+        /* Autocomplete popup'ını tamamen gizle */
+        input::-webkit-credentials-auto-fill-button {
+            display: none !important;
+            visibility: hidden !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <span class="logo-icon">🏃‍♂️</span>
+            Spor Proje
+        </div>
+        
+        <h1 class="login-title">Üye Girişi</h1>
+        <p class="login-subtitle">Performans takip sistemine giriş yapın</p>
+        
+        <div class="test-info">
+            <h4>🧪 Test Bilgileri</h4>
+            <p><strong>Üye Numarası:</strong> <code>UYE001</code></p>
+            <p><strong>Şifre:</strong> <code>123456</code></p>
+        </div>
+        
+        <div class="success-message" id="successMessage"></div>
+        <div class="error-message" id="errorMessage"></div>
+        
+        <form id="loginForm" autocomplete="off" novalidate>
+            <div class="form-group">
+                <label for="uyeNumarasi">Üye Numarası</label>
+                <input type="text" id="uyeNumarasi" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="UYE001">
+            </div>
+            
+            <div class="form-group">
+                <label for="sifre">Şifre</label>
+                <input type="password" id="sifre" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');" required placeholder="123456">
+            </div>
+            
+            <button type="submit" class="btn-login" id="loginBtn">
+                🚪 Giriş Yap
+            </button>
+        </form>
+        
+        <div class="result" id="result"></div>
+        
+        <div class="links">
+            <a href="uye-kayit.html">Üye Ol</a>
+            <a href="admin_login_test.html">Admin Girişi</a>
+            <a href="index.html">Ana Sayfa</a>
+        </div>
+    </div>
+
+    <script>
+        // API base URL - Backend'den veri çekilecek (SQL öncelikli)
+        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+        
+        // Sayfa yüklendiğinde autocomplete'i tamamen devre dışı bırak - Admin login'deki gibi
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const uyeNumarasiInput = document.getElementById('uyeNumarasi');
+            const sifreInput = document.getElementById('sifre');
+            
+            // Form'a autocomplete="off" ekle
+            form.setAttribute('autocomplete', 'off');
+            form.setAttribute('data-lpignore', 'true');
+            
+            // Input alanlarına readonly ekle (autocomplete'i engellemek için)
+            uyeNumarasiInput.setAttribute('readonly', 'readonly');
+            uyeNumarasiInput.setAttribute('autocomplete', 'chrome-off');
+            uyeNumarasiInput.setAttribute('data-lpignore', 'true');
+            uyeNumarasiInput.setAttribute('data-form-type', 'other');
+            
+            sifreInput.setAttribute('readonly', 'readonly');
+            sifreInput.setAttribute('autocomplete', 'chrome-off');
+            sifreInput.setAttribute('data-lpignore', 'true');
+            sifreInput.setAttribute('data-form-type', 'other');
+            
+            // Focus olduğunda readonly'i kaldır
+            uyeNumarasiInput.addEventListener('focus', function() {
+                this.removeAttribute('readonly');
+                this.setAttribute('autocomplete', 'off');
+            });
+            
+            sifreInput.addEventListener('focus', function() {
+                this.removeAttribute('readonly');
+                this.setAttribute('autocomplete', 'new-password');
+            });
+            
+            // Mouse tıklamasında readonly'i kaldır
+            uyeNumarasiInput.addEventListener('mousedown', function() {
+                this.removeAttribute('readonly');
+                this.setAttribute('autocomplete', 'off');
+            });
+            
+            sifreInput.addEventListener('mousedown', function() {
+                this.removeAttribute('readonly');
+                this.setAttribute('autocomplete', 'new-password');
+            });
+            
+            // Input alanlarına her tıklamada autocomplete'i devre dışı bırak
+            [uyeNumarasiInput, sifreInput].forEach(input => {
+                input.addEventListener('click', function() {
+                    this.setAttribute('autocomplete', 'off');
+                    this.setAttribute('readonly', 'readonly');
+                    setTimeout(() => {
+                        this.removeAttribute('readonly');
+                    }, 10);
+                });
+                
+                input.addEventListener('keydown', function() {
+                    this.setAttribute('autocomplete', 'off');
+                });
+            });
+        });
+        
+        // Form submit event listener
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        
+        // Giriş işlemi
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            // Form submit edilirken tüm readonly attribute'larını kaldır
+            const uyeNumarasiInput = document.getElementById('uyeNumarasi');
+            const sifreInput = document.getElementById('sifre');
+            uyeNumarasiInput.removeAttribute('readonly');
+            sifreInput.removeAttribute('readonly');
+            
+            const loginBtn = document.getElementById('loginBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const result = document.getElementById('result');
+            
+            // Mesajları gizle
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            result.style.display = 'none';
+            
+            // Submit butonunu devre dışı bırak
+            loginBtn.disabled = true;
+            loginBtn.textContent = '⏳ Giriş yapılıyor...';
+            
+            try {
+                const loginData = {
+                    uyeNumarasi: document.getElementById('uyeNumarasi').value,
+                    sifre: document.getElementById('sifre').value
+                };
+                
+                console.log('🔍 Üye girişi yapılıyor:', loginData);
+                
+                const response = await fetch(`${API_BASE_URL}/uye/giris`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(loginData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Başarılı giriş - Token'ı kaydet ve üye paneline yönlendir
+                    localStorage.setItem('uyeToken', data.token);
+                    localStorage.setItem('uyeInfo', JSON.stringify({
+                        id: data.id,
+                        ad: data.ad,
+                        soyad: data.soyad,
+                        email: data.email,
+                        telefon: data.telefon,
+                        uyeNumarasi: data.uyeNumarasi
+                    }));
+                    
+                    successMessage.textContent = 'Giriş başarılı! Üye paneline yönlendiriliyorsunuz...';
+                    successMessage.style.display = 'block';
+                    
+                    // 2 saniye sonra üye paneline yönlendir
+                    setTimeout(() => {
+                        window.location.href = 'uye-panel.html';
+                    }, 2000);
+                } else {
+                    // Hata durumu - Backend'den gelen mesajı göster
+                    errorMessage.textContent = data.message || 'Yanlış giriş yaptınız, tekrar deneyiniz.';
+                    errorMessage.style.display = 'block';
+                }
+                
+            } catch (error) {
+                // Ağ hatası
+                errorMessage.textContent = 'Bağlantı hatası: ' + error.message;
+                errorMessage.style.display = 'block';
+                result.textContent = 'Hata: ' + error.message;
+                result.style.display = 'block';
+            } finally {
+                // Submit butonunu tekrar aktif et
+                loginBtn.disabled = false;
+                loginBtn.textContent = '🚪 Giriş Yap';
+            }
+        }
+    </script>
+</body>
+</html>

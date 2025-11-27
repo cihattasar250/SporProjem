@@ -1,0 +1,36 @@
+[
+  {
+    "id": 125,
+    "ad": "Admin",
+    "soyad": "001",
+    "email": "admin001@sporsalonu.com",
+    "telefon": "05551111111",
+    "adminNumarasi": "ADMIN001",
+    "sifre": "123456",
+    "kayitTarihi": "2025-11-05T11:20:21.845Z",
+    "sonGirisTarihi": null
+  },
+  {
+    "id": 124,
+    "ad": "Test",
+    "soyad": "2",
+    "email": "test2@sporsalonu.com",
+    "telefon": "05559876543",
+    "adminNumarasi": "ADMINTEST2",
+    "sifre": "123456",
+    "kayitTarihi": "2025-11-05T11:20:21.846Z",
+    "sonGirisTarihi": null
+  },
+  {
+    "id": 1762344311249,
+    "ad": "cio",
+    "soyad": "tasar",
+    "email": "cavhc@gmail.com",
+    "telefon": "5013210000",
+    "sifre": "123456",
+    "adminNumarasi": "111",
+    "kayitTarihi": "2025-11-05T12:05:11.249Z",
+    "sonGirisTarihi": null,
+    "durum": "Aktif"
+  }
+]

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Kayıt - Spor Proje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+
+        .register-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .register-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-register {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-register:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-register:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            text-align: left;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e5e9;
+            text-align: center;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        /* Autocomplete popup'ını tamamen gizle */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #333 !important;
+        }
+
+        /* Autocomplete dropdown'ını gizle */
+        input::-webkit-contacts-auto-fill-button,
+        input::-webkit-credentials-auto-fill-button {
+            visibility: hidden !important;
+            display: none !important;
+            pointer-events: none;
+            height: 0;
+            width: 0;
+            margin: 0;
+        }
+
+        /* Autocomplete popup'ını tamamen gizle */
+        input::-webkit-credentials-auto-fill-button {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        
+        /* Autocomplete dropdown menüsünü gizle */
+        input::-webkit-autofill-preview {
+            display: none !important;
+        }
+        
+        /* Edge/Chrome autocomplete dropdown */
+        input::-webkit-list-button {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <span class="logo-icon">🏃‍♂️</span>
+            Spor Proje
+        </div>
+        
+        <h1 class="register-title">Üye Kayıt</h1>
+        <p class="register-subtitle">Spor salonuna üye olun</p>
+        
+        <div class="success-message" id="successMessage"></div>
+        <div class="error-message" id="errorMessage"></div>
+        
+        <form id="registerForm" autocomplete="off" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="ad">Ad <span class="required">*</span></label>
+                    <input type="text" id="ad" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="Adınız">
+                </div>
+                
+                <div class="form-group">
+                    <label for="soyad">Soyad <span class="required">*</span></label>
+                    <input type="text" id="soyad" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="Soyadınız">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="text" id="email" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="ornek@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefon">Telefon <span class="required">*</span></label>
+                    <input type="text" id="telefon" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="0555-000-0000">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="dogumTarihi">Doğum Tarihi <span class="required">*</span></label>
+                    <input type="text" id="dogumTarihi" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="YYYY-MM-DD">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cinsiyet">Cinsiyet <span class="required">*</span></label>
+                    <select id="cinsiyet" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" required>
+                        <option value="">Seçiniz</option>
+                        <option value="Erkek">Erkek</option>
+                        <option value="Kadın">Kadın</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="adres">Adres <span class="required">*</span></label>
+                <textarea id="adres" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="Adresinizi yazınız..."></textarea>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="acilDurumIletisim">Acil Durum İletişim <span class="required">*</span></label>
+                    <input type="text" id="acilDurumIletisim" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="0555-000-0000">
+                </div>
+                
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="uyeNumarasi">Üye Numarası <span class="required">*</span></label>
+                    <input type="text" id="uyeNumarasi" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');" required placeholder="UYE001">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sifre">Şifre <span class="required">*</span></label>
+                    <input type="password" id="sifre" data-lpignore="true" data-form-type="other" autocomplete="chrome-off" readonly onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');" onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');" required placeholder="En az 6 karakter">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-register" id="registerBtn">
+                📝 Üye Ol
+            </button>
+        </form>
+        
+        <div class="result" id="result"></div>
+        
+        <div class="links">
+            <a href="uye-login.html">Giriş Yap</a>
+            <a href="admin_login_test.html">Admin Girişi</a>
+            <a href="index.html">Ana Sayfa</a>
+        </div>
+    </div>
+
+    <script>
+        // API base URL - Backend'den veri çekilecek (SQL öncelikli)
+        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+        
+        // Autocomplete'i engellemek için - Admin login'deki gibi
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registerForm');
+            const adInput = document.getElementById('ad');
+            const soyadInput = document.getElementById('soyad');
+            const emailInput = document.getElementById('email');
+            const telefonInput = document.getElementById('telefon');
+            const dogumTarihiInput = document.getElementById('dogumTarihi');
+            const adresTextarea = document.getElementById('adres');
+            const acilDurumInput = document.getElementById('acilDurumIletisim');
+            const uyeNumarasiInput = document.getElementById('uyeNumarasi');
+            const sifreInput = document.getElementById('sifre');
+            
+            // Form'a autocomplete="off" ekle
+            form.setAttribute('autocomplete', 'off');
+            form.setAttribute('data-lpignore', 'true');
+            
+            // Tüm input alanlarını yapılandır
+            const allInputs = [adInput, soyadInput, emailInput, telefonInput, dogumTarihiInput, adresTextarea, acilDurumInput, uyeNumarasiInput, sifreInput];
+            
+            allInputs.forEach(input => {
+                if (!input) return;
+                
+                // Input alanlarına readonly ekle (autocomplete'i engellemek için)
+                input.setAttribute('readonly', 'readonly');
+                input.setAttribute('autocomplete', 'chrome-off');
+                input.setAttribute('data-lpignore', 'true');
+                input.setAttribute('data-form-type', 'other');
+                
+                // name attribute'unu kaldır
+                if (input.hasAttribute('name')) {
+                    input.removeAttribute('name');
+                }
+                
+                // Focus olduğunda readonly'i kaldır
+                input.addEventListener('focus', function() {
+                    this.removeAttribute('readonly');
+                    this.setAttribute('autocomplete', input.id === 'sifre' ? 'new-password' : 'off');
+                });
+                
+                // Mouse tıklamasında readonly'i kaldır
+                input.addEventListener('mousedown', function() {
+                    this.removeAttribute('readonly');
+                    this.setAttribute('autocomplete', input.id === 'sifre' ? 'new-password' : 'off');
+                });
+                
+                // Input alanlarına her tıklamada autocomplete'i devre dışı bırak
+                input.addEventListener('click', function() {
+                    this.setAttribute('autocomplete', input.id === 'sifre' ? 'new-password' : 'off');
+                    this.setAttribute('readonly', 'readonly');
+                    setTimeout(() => {
+                        this.removeAttribute('readonly');
+                    }, 10);
+                });
+                
+                input.addEventListener('keydown', function() {
+                    this.setAttribute('autocomplete', input.id === 'sifre' ? 'new-password' : 'off');
+                });
+            });
+        });
+        
+        // Form submit event listener
+        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+        
+        // Kayıt işlemi
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            // Form submit edilirken tüm readonly attribute'larını kaldır
+            const form = document.getElementById('registerForm');
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.removeAttribute('readonly');
+            });
+            
+            const registerBtn = document.getElementById('registerBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const result = document.getElementById('result');
+            
+            // Mesajları gizle
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            result.style.display = 'none';
+            
+            // Submit butonunu devre dışı bırak
+            registerBtn.disabled = true;
+            registerBtn.textContent = '⏳ Kayıt yapılıyor...';
+            
+            try {
+                // Input değerlerini al
+                const ad = document.getElementById('ad').value;
+                const soyad = document.getElementById('soyad').value;
+                const email = document.getElementById('email').value;
+                const telefon = document.getElementById('telefon').value;
+                const dogumTarihi = document.getElementById('dogumTarihi').value;
+                const cinsiyet = document.getElementById('cinsiyet').value;
+                const adres = document.getElementById('adres').value;
+                const acilDurumIletisim = document.getElementById('acilDurumIletisim').value;
+                const uyeNumarasi = document.getElementById('uyeNumarasi').value;
+                const sifre = document.getElementById('sifre').value;
+                
+                const registerData = {
+                    ad: ad,
+                    soyad: soyad,
+                    email: email,
+                    telefon: telefon,
+                    dogumTarihi: dogumTarihi,
+                    cinsiyet: cinsiyet,
+                    adres: adres,
+                    acilDurumIletisim: acilDurumIletisim,
+                    uyeNumarasi: uyeNumarasi,
+                    sifre: sifre
+                };
+                
+                console.log('🔍 Üye kaydı yapılıyor:', registerData);
+                
+                const response = await fetch(`${API_BASE_URL}/uye/kayit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(registerData)
+                });
+                
+                const data = await response.json();
+                
+                // Detaylı response loglama
+                console.log('📥 Response Status:', response.status);
+                console.log('📦 Response Data:', data);
+                console.log('📋 Response Data (JSON):', JSON.stringify(data, null, 2));
+                
+                if (response.ok) {
+                    // Başarılı kayıt
+                    const uyelikTuru = data.uyelikTuru || data.uye?.uyelikTuru || null;
+                    const uyelikTuruText = uyelikTuru 
+                        ? (uyelikTuru === 1 ? 'Günlük' : uyelikTuru === 2 ? 'Haftalık' : uyelikTuru === 3 ? 'Aylık' : uyelikTuru === 4 ? 'Yıllık' : 'Bilinmeyen')
+                        : 'Seçilmemiş';
+                    
+                    console.log('✅ Kayıt başarılı!');
+                    console.log('👤 Üye Bilgileri:', {
+                        id: data.id || data.uye?.id,
+                        ad: data.ad || data.uye?.ad,
+                        soyad: data.soyad || data.uye?.soyad,
+                        email: data.email || data.uye?.email,
+                        uyeNumarasi: data.uyeNumarasi || data.uye?.uyeNumarasi,
+                        uyelikTuru: uyelikTuruText,
+                        kayitTarihi: data.kayitTarihi || data.uye?.kayitTarihi
+                    });
+                    
+                    // Response data'yı görünür yap
+                    result.innerHTML = `
+                        <div style="background: #f0f9ff; border: 2px solid #0ea5e9; border-radius: 10px; padding: 15px; margin-top: 15px;">
+                            <h3 style="color: #0c4a6e; margin-bottom: 10px;">✅ Kayıt Başarılı!</h3>
+                            <pre style="background: white; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.9rem;">${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                    result.style.display = 'block';
+                    
+                    successMessage.textContent = `Kayıt başarılı! Üye No: ${data.uyeNumarasi || data.uye?.uyeNumarasi || 'N/A'}, Üyelik Türü: ${uyelikTuruText}`;
+                    successMessage.style.display = 'block';
+                    
+                    // 3 saniye sonra giriş sayfasına yönlendir
+                    setTimeout(() => {
+                        window.location.href = 'uye-login.html';
+                    }, 3000);
+                } else {
+                    // Hata durumu
+                    console.error('❌ Kayıt hatası:', data);
+                    errorMessage.textContent = data.message || data.error || 'Kayıt başarısız!';
+                    errorMessage.style.display = 'block';
+                    result.innerHTML = `
+                        <div style="background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 15px; margin-top: 15px;">
+                            <h3 style="color: #991b1b; margin-bottom: 10px;">❌ Hata!</h3>
+                            <pre style="background: white; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.9rem;">${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                    result.style.display = 'block';
+                }
+                
+            } catch (error) {
+                // Detaylı hata loglama
+                console.error('💥 Üye kayıt hatası:', error);
+                console.error('💥 Error detayları:', {
+                    name: error.name,
+                    message: error.message,
+                    status: error.status,
+                    data: error.data,
+                    stackTrace: error.stackTrace,
+                    innerException: error.innerException,
+                    stack: error.stack
+                });
+                
+                // Hata mesajını belirle
+                let errorMsg = 'Kayıt sırasında bir hata oluştu!';
+                if (error.status === 500) {
+                    errorMsg = error.data?.error || error.data?.message || error.message;
+                } else if (error.message && error.message.includes('Failed to fetch')) {
+                    errorMsg = 'Sunucuya bağlanılamadı! Backend sunucusunun çalıştığından emin olun.';
+                } else {
+                    errorMsg = error.message || errorMsg;
+                }
+                
+                errorMessage.textContent = errorMsg;
+                errorMessage.style.display = 'block';
+                
+                // Inner exception'ı parse et (yeni backend formatını destekle)
+                let innerExceptionStr = 'Yok';
+                let innerExceptionStackTrace = 'Yok';
+                let sqlError = null;
+                let entries = null;
+                let exceptionType = null;
+                
+                if (error.innerException) {
+                    innerExceptionStr = typeof error.innerException === 'string' 
+                        ? error.innerException 
+                        : JSON.stringify(error.innerException, null, 2);
+                } else if (error.data?.innerException) {
+                    innerExceptionStr = typeof error.data.innerException === 'string'
+                        ? error.data.innerException
+                        : JSON.stringify(error.data.innerException, null, 2);
+                } else if (error.data?.InnerException) {
+                    // C# PascalCase
+                    innerExceptionStr = typeof error.data.InnerException === 'string'
+                        ? error.data.InnerException
+                        : JSON.stringify(error.data.InnerException, null, 2);
+                }
+                
+                // Inner exception stack trace
+                if (error.data?.innerExceptionStackTrace) {
+                    innerExceptionStackTrace = typeof error.data.innerExceptionStackTrace === 'string'
+                        ? error.data.innerExceptionStackTrace
+                        : JSON.stringify(error.data.innerExceptionStackTrace, null, 2);
+                }
+                
+                // SQL Error (yeni format)
+                if (error.data?.sqlError) {
+                    sqlError = error.data.sqlError;
+                }
+                
+                // Entries (hangi entity'de hata olduğu)
+                if (error.data?.entries) {
+                    entries = error.data.entries;
+                }
+                
+                // Exception type
+                if (error.data?.exceptionType) {
+                    exceptionType = error.data.exceptionType;
+                }
+                
+                // Stack trace
+                let stackTraceStr = error.stackTrace || error.data?.stackTrace || error.data?.StackTrace || 'Yok';
+                if (stackTraceStr !== 'Yok' && typeof stackTraceStr !== 'string') {
+                    stackTraceStr = JSON.stringify(stackTraceStr, null, 2);
+                }
+                
+                // Detaylı hata gösterimi
+                let errorDetails = {
+                    status: error.status || 'N/A',
+                    message: error.message || 'Bilinmeyen hata',
+                    error: error.data?.error || error.data?.message || 'Detay yok',
+                    stackTrace: stackTraceStr,
+                    innerException: innerExceptionStr,
+                    innerExceptionStackTrace: innerExceptionStackTrace,
+                    sqlError: sqlError,
+                    entries: entries,
+                    exceptionType: exceptionType,
+                    fullErrorData: error.data || {}
+                };
+                
+                result.innerHTML = `
+                    <div style="background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 15px; margin-top: 15px;">
+                        <h3 style="color: #991b1b; margin-bottom: 10px;">❌ Kayıt Hatası Detayları</h3>
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 10px;">
+                            <p><strong>Hata Durumu:</strong> ${errorDetails.status}</p>
+                            <p><strong>Mesaj:</strong> ${errorDetails.message}</p>
+                            <p><strong>Backend Hatası:</strong> ${errorDetails.error}</p>
+                            ${errorDetails.exceptionType ? `<p><strong>Exception Tipi:</strong> <code>${errorDetails.exceptionType}</code></p>` : ''}
+                            
+                            ${errorDetails.sqlError ? `
+                                <div style="margin-top: 15px; padding: 12px; background: #fff7ed; border-left: 4px solid #f59e0b; border-radius: 4px;">
+                                    <p style="font-weight: 600; color: #92400e; margin-bottom: 8px;">🔶 SQL Veritabanı Hatası:</p>
+                                    <p><strong>Error Number:</strong> ${errorDetails.sqlError.number || 'N/A'}</p>
+                                    <p><strong>Severity:</strong> ${errorDetails.sqlError.severity || 'N/A'}</p>
+                                    <p><strong>Server:</strong> ${errorDetails.sqlError.server || 'N/A'}</p>
+                                    <p style="margin-top: 8px;"><strong>SQL Mesajı:</strong><br><code style="font-size: 0.85rem; word-break: break-all; background: #fff; padding: 6px; border-radius: 3px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.sqlError.message || 'N/A'}</code></p>
+                                    ${errorDetails.sqlError.errors && errorDetails.sqlError.errors.length > 0 ? `
+                                        <details style="margin-top: 8px;">
+                                            <summary style="cursor: pointer; font-weight: 600; color: #92400e;">📋 Tüm SQL Error Detayları</summary>
+                                            <pre style="background: #fff; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 0.75rem; max-height: 200px; overflow-y: auto; margin-top: 5px;">${JSON.stringify(errorDetails.sqlError.errors, null, 2)}</pre>
+                                        </details>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                            
+                            ${errorDetails.entries && errorDetails.entries.length > 0 ? `
+                                <div style="margin-top: 15px; padding: 12px; background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 4px;">
+                                    <p style="font-weight: 600; color: #1e40af; margin-bottom: 8px;">📦 Etkilenen Entity:</p>
+                                    ${errorDetails.entries.map(entry => `
+                                        <p><strong>Entity Type:</strong> <code>${entry.entityType || 'N/A'}</code></p>
+                                        <p><strong>State:</strong> <code>${entry.state || 'N/A'}</code></p>
+                                        ${entry.properties && entry.properties.length > 0 ? `
+                                            <details style="margin-top: 5px;">
+                                                <summary style="cursor: pointer; font-weight: 600; color: #1e40af;">🔍 Entity Properties</summary>
+                                                <pre style="background: #fff; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 0.75rem; max-height: 150px; overflow-y: auto; margin-top: 5px;">${JSON.stringify(entry.properties, null, 2)}</pre>
+                                            </details>
+                                        ` : ''}
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            ${errorDetails.innerException !== 'Yok' ? `
+                                <div style="margin-top: 15px; padding: 12px; background: #fee2e2; border-left: 4px solid #dc2626; border-radius: 4px;">
+                                    <p style="font-weight: 600; color: #991b1b; margin-bottom: 8px;">🔴 Inner Exception (ASIL HATA):</p>
+                                    <code style="font-size: 0.85rem; word-break: break-all; background: #fff; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 300px; overflow-y: auto;">${errorDetails.innerException}</code>
+                                    ${errorDetails.innerExceptionStackTrace !== 'Yok' ? `
+                                        <details style="margin-top: 8px;">
+                                            <summary style="cursor: pointer; font-weight: 600; color: #991b1b;">📍 Inner Exception Stack Trace</summary>
+                                            <code style="font-size: 0.75rem; word-break: break-all; background: #fff; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.innerExceptionStackTrace}</code>
+                                        </details>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                            
+                            ${errorDetails.stackTrace !== 'Yok' ? `
+                                <details style="margin-top: 10px;">
+                                    <summary style="cursor: pointer; font-weight: 600; color: #991b1b;">📋 Stack Trace</summary>
+                                    <code style="font-size: 0.75rem; word-break: break-all; background: #f3f4f6; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.stackTrace}</code>
+                                </details>
+                            ` : ''}
+                        </div>
+                        <details>
+                            <summary style="cursor: pointer; color: #991b1b; font-weight: 600; margin-bottom: 10px;">📋 Tüm Hata Detayları (JSON)</summary>
+                            <pre style="background: #f9fafb; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.8rem; max-height: 300px; overflow-y: auto; margin-top: 10px;">${JSON.stringify(errorDetails.fullErrorData, null, 2)}</pre>
+                        </details>
+                        <details style="margin-top: 10px;">
+                            <summary style="cursor: pointer; color: #991b1b; font-weight: 600; margin-bottom: 10px;">📤 Gönderilen Form Verisi</summary>
+                            <pre style="background: #f9fafb; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.8rem; max-height: 200px; overflow-y: auto; margin-top: 10px;">${JSON.stringify(registerData, null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+                result.style.display = 'block';
+            } finally {
+                // Submit butonunu tekrar aktif et
+                registerBtn.disabled = false;
+                registerBtn.textContent = '📝 Üye Ol';
+            }
+        }
+        
+        // Form validasyonu
+        document.getElementById('registerForm').addEventListener('input', function() {
+            const sifre = document.getElementById('sifre').value;
+            const uyeNumarasi = document.getElementById('uyeNumarasi').value;
+            
+            // Şifre uzunluk kontrolü
+            if (sifre.length > 0 && sifre.length < 6) {
+                document.getElementById('sifre').setCustomValidity('Şifre en az 6 karakter olmalıdır');
+            } else {
+                document.getElementById('sifre').setCustomValidity('');
+            }
+            
+            // Üye numarası format kontrolü
+            if (uyeNumarasi.length > 0 && !uyeNumarasi.match(/^UYE\d{3}$/)) {
+                document.getElementById('uyeNumarasi').setCustomValidity('Üye numarası UYE001 formatında olmalıdır');
+            } else {
+                document.getElementById('uyeNumarasi').setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

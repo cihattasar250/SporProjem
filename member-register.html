@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Kayıt - Spor Salonu Yönetim Sistemi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+            color: #333;
+            padding: 20px 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 800px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo {
+        text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .logo i {
+        font-size: 4rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.3));
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 8px;
+        font-weight: 700;
+            letter-spacing: -0.5px;
+      }
+
+        .logo p {
+            color: #718096;
+        font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+      }
+
+      .form-group label {
+        display: block;
+            margin-bottom: 10px;
+        font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            z-index: 2;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .form-control {
+        width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+        font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fff;
+            color: #2d3748;
+            font-weight: 500;
+      }
+
+        .form-control:focus {
+        outline: none;
+            border-color: #667eea;
+            box-shadow: 
+                0 0 0 4px rgba(102, 126, 234, 0.1),
+                0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .form-control:focus + .input-group i {
+            color: #667eea;
+        }
+
+        .form-control.error {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .strength-weak { color: #e74c3c; }
+        .strength-medium { color: #f39c12; }
+        .strength-strong { color: #27ae60; }
+
+        .checkbox-group {
+        display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 0;
+      }
+
+      .register-btn {
+        width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+            border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .register-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+            box-shadow: 
+                0 15px 30px rgba(102, 126, 234, 0.4),
+                0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .register-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .register-btn:active:not(:disabled) {
+            transform: translateY(0);
+      }
+
+      .register-btn:disabled {
+            opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .back-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #718096;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+      }
+
+      .back-btn:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            color: #667eea;
+            transform: translateY(-1px);
+        }
+
+        .info-text {
+            text-align: center;
+            margin-top: 30px;
+            color: #718096;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .info-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .info-text a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: none;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.1), rgba(56, 178, 172, 0.1));
+            color: #22543d;
+            border: 2px solid rgba(72, 187, 120, 0.3);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.15);
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, rgba(245, 101, 101, 0.1), rgba(229, 62, 62, 0.1));
+            color: #742a2a;
+            border: 2px solid rgba(245, 101, 101, 0.3);
+            box-shadow: 0 4px 12px rgba(245, 101, 101, 0.15);
+      }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .container {
+                padding: 30px 25px;
+                margin: 15px;
+                border-radius: 25px;
+            }
+
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+
+            .logo i {
+                font-size: 3rem;
+            }
+
+            .form-control {
+                padding: 14px 18px 14px 45px;
+            }
+
+            .register-btn {
+                padding: 16px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+                margin: 10px;
+            }
+
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-users"></i>
+      <h1>Üye Kayıt</h1>
+            <p>Spor salonu üyeliği oluşturun</p>
+      </div>
+
+        <div id="alertContainer"></div>
+
+      <form id="memberRegisterForm">
+        <div class="form-row">
+          <div class="form-group">
+                    <label for="firstName">Ad *</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="firstName"
+                            name="firstName" 
+                            class="form-control" 
+              placeholder="Adınızı girin"
+              required
+                        >
+                    </div>
+                    <div class="error-message" id="firstNameError"></div>
+          </div>
+
+          <div class="form-group">
+                    <label for="lastName">Soyad *</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="lastName"
+                            name="lastName" 
+                            class="form-control" 
+              placeholder="Soyadınızı girin"
+              required
+                        >
+                    </div>
+                    <div class="error-message" id="lastNameError"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+                <label for="email">E-posta *</label>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+          <input
+            type="email"
+            id="email"
+                        name="email" 
+                        class="form-control" 
+            placeholder="E-posta adresinizi girin"
+            required
+                    >
+                </div>
+                <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+                <label for="phone">Telefon *</label>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+          <input
+            type="tel"
+            id="phone"
+                        name="phone" 
+                        class="form-control" 
+                        placeholder="0555 123 45 67"
+            required
+                    >
+                </div>
+                <div class="error-message" id="phoneError"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+                    <label for="birthDate">Doğum Tarihi *</label>
+                    <div class="input-group">
+                        <i class="fas fa-calendar"></i>
+            <input
+              type="date"
+              id="birthDate"
+                            name="birthDate" 
+                            class="form-control" 
+              required
+                        >
+                    </div>
+                    <div class="error-message" id="birthDateError"></div>
+          </div>
+
+          <div class="form-group">
+                    <label for="gender">Cinsiyet *</label>
+                    <div class="input-group">
+                        <i class="fas fa-venus-mars"></i>
+                        <select id="gender" name="gender" class="form-control" required>
+              <option value="">Seçiniz</option>
+                            <option value="Erkek">Erkek</option>
+                            <option value="Kadın">Kadın</option>
+            </select>
+                    </div>
+                    <div class="error-message" id="genderError"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+                <label for="address">Adres *</label>
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+          <input
+            type="text"
+            id="address"
+                        name="address" 
+                        class="form-control" 
+            placeholder="Tam adresinizi girin"
+            required
+                    >
+                </div>
+                <div class="error-message" id="addressError"></div>
+        </div>
+
+        <div class="form-row">
+        <div class="form-group">
+                    <label for="memberNumber">Üye Numarası *</label>
+                    <div class="input-group">
+                        <i class="fas fa-id-card"></i>
+          <input
+            type="text"
+            id="memberNumber"
+                            name="memberNumber" 
+                            class="form-control" 
+                            placeholder="UYE001"
+            required
+                        >
+                    </div>
+                    <div class="error-message" id="memberNumberError"></div>
+                </div>
+        </div>
+
+        <div class="form-group">
+                <label for="password">Şifre *</label>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            id="password"
+                        name="password" 
+                        class="form-control" 
+                        placeholder="En az 6 karakter"
+            required
+                    >
+                </div>
+          <div class="password-strength" id="passwordStrength"></div>
+                <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+                <label for="confirmPassword">Şifre Tekrar *</label>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            id="confirmPassword"
+                        name="confirmPassword" 
+                        class="form-control" 
+            placeholder="Şifrenizi tekrar girin"
+            required
+                    >
+                </div>
+                <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">
+                    <a href="#" style="color: #4ecdc4;">Kullanım şartlarını</a> okudum ve kabul ediyorum *
+          </label>
+        </div>
+            <div class="error-message" id="termsError"></div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="healthDeclaration" name="healthDeclaration" required>
+          <label for="healthDeclaration">
+                    Sağlık durumum spor yapmaya uygun olduğunu beyan ederim *
+          </label>
+        </div>
+            <div class="error-message" id="healthDeclarationError"></div>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+                <span class="btn-text">Üye Hesabı Oluştur</span>
+                <div class="loading-spinner"></div>
+        </button>
+      </form>
+
+        <button onclick="window.location.href='index.html'" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+        </button>
+
+        <p class="info-text">
+            Zaten hesabınız var mı?<br>
+            <a href="member-login.html">
+                <i class="fas fa-sign-in-alt"></i> Üye Giriş Yap
+            </a>
+        </p>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+      
+
+      // Şifre gücü kontrolü
+      function checkPasswordStrength(password) {
+        let strength = 0;
+        let message = '';
+
+            if (password.length >= 6) strength++;
+            if (password.match(/[a-z]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+        switch (strength) {
+          case 0:
+          case 1:
+            message = 'Çok zayıf';
+                    return { strength: 1, message, class: 'strength-weak' };
+          case 2:
+          case 3:
+            message = 'Orta';
+                    return { strength: 2, message, class: 'strength-medium' };
+          case 4:
+          case 5:
+            message = 'Güçlü';
+                    return { strength: 3, message, class: 'strength-strong' };
+            }
+      }
+
+      // Yaş hesaplama
+      function calculateAge(birthDate) {
+        const today = new Date();
+        const birth = new Date(birthDate);
+        let age = today.getFullYear() - birth.getFullYear();
+        const monthDiff = today.getMonth() - birth.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+          age--;
+        }
+        
+        return age;
+      }
+
+      // Form validasyonu
+      function validateForm() {
+            let isValid = true;
+            
+            // Ad kontrolü
+        const firstName = document.getElementById('firstName').value.trim();
+            if (!firstName) {
+                showFieldError('firstName', 'Ad zorunludur');
+                isValid = false;
+            } else if (firstName.length < 2) {
+                showFieldError('firstName', 'Ad en az 2 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('firstName');
+            }
+
+            // Soyad kontrolü
+            const lastName = document.getElementById('lastName').value.trim();
+            if (!lastName) {
+                showFieldError('lastName', 'Soyad zorunludur');
+                isValid = false;
+            } else if (lastName.length < 2) {
+                showFieldError('lastName', 'Soyad en az 2 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('lastName');
+            }
+
+            // E-posta kontrolü
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showFieldError('email', 'E-posta zorunludur');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showFieldError('email', 'Geçerli bir e-posta adresi girin');
+                isValid = false;
+            } else {
+                clearFieldError('email');
+            }
+
+            // Telefon kontrolü
+            const phone = document.getElementById('phone').value.replace(/\D/g, '');
+            if (!phone || phone.trim() === '') {
+                showFieldError('phone', 'Telefon numarası zorunludur');
+                isValid = false;
+            } else if (phone.length < 10 || phone.length > 11) {
+                showFieldError('phone', 'Geçerli bir telefon numarası girin (10-11 haneli)');
+                isValid = false;
+            } else if (!/^[0-9]+$/.test(phone)) {
+                showFieldError('phone', 'Telefon numarası sadece rakam içermelidir');
+                isValid = false;
+            } else {
+                clearFieldError('phone');
+            }
+
+            // Doğum tarihi kontrolü
+            const birthDate = document.getElementById('birthDate').value;
+            if (!birthDate) {
+                showFieldError('birthDate', 'Doğum tarihi zorunludur');
+                isValid = false;
+            } else {
+        const age = calculateAge(birthDate);
+        if (age < 16) {
+                    showFieldError('birthDate', '16 yaşından küçükler için veli izni gereklidir');
+                    isValid = false;
+                } else {
+                    clearFieldError('birthDate');
+                }
+            }
+
+            // Cinsiyet kontrolü
+            const gender = document.getElementById('gender').value;
+        if (!gender) {
+                showFieldError('gender', 'Cinsiyet seçimi zorunludur');
+                isValid = false;
+            } else {
+                clearFieldError('gender');
+            }
+
+            // Adres kontrolü
+            const address = document.getElementById('address').value.trim();
+        if (!address) {
+                showFieldError('address', 'Adres zorunludur');
+                isValid = false;
+            } else if (address.length < 10) {
+                showFieldError('address', 'Adres en az 10 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('address');
+            }
+
+            // Üye numarası kontrolü
+            const memberNumber = document.getElementById('memberNumber').value.trim();
+            if (!memberNumber) {
+                showFieldError('memberNumber', 'Üye numarası zorunludur');
+                isValid = false;
+            } else if (memberNumber.length < 3) {
+                showFieldError('memberNumber', 'Üye numarası en az 3 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('memberNumber');
+            }
+
+            // Şifre kontrolü
+            const password = document.getElementById('password').value;
+            if (!password) {
+                showFieldError('password', 'Şifre zorunludur');
+                isValid = false;
+            } else if (password.length < 6) {
+                showFieldError('password', 'Şifre en az 6 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('password');
+            }
+
+            // Şifre tekrar kontrolü
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (!confirmPassword) {
+                showFieldError('confirmPassword', 'Şifre tekrarı zorunludur');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showFieldError('confirmPassword', 'Şifreler eşleşmiyor');
+                isValid = false;
+            } else {
+                clearFieldError('confirmPassword');
+            }
+
+            // Kullanım şartları kontrolü
+            const terms = document.getElementById('terms').checked;
+        if (!terms) {
+                showFieldError('terms', 'Kullanım şartlarını kabul etmelisiniz');
+                isValid = false;
+            } else {
+                clearFieldError('terms');
+            }
+
+            // Sağlık beyanı kontrolü
+            const healthDeclaration = document.getElementById('healthDeclaration').checked;
+        if (!healthDeclaration) {
+                showFieldError('healthDeclaration', 'Sağlık beyanını onaylamalısınız');
+                isValid = false;
+            } else {
+                clearFieldError('healthDeclaration');
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function clearFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            field.classList.remove('error');
+            errorElement.style.display = 'none';
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+        
+        setTimeout(() => {
+                alert.style.display = 'none';
+        }, 5000);
+      }
+
+        function showLoading() {
+            const btn = document.getElementById('registerBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const spinner = btn.querySelector('.loading-spinner');
+            
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            spinner.style.display = 'block';
+        }
+
+        function hideLoading() {
+            const btn = document.getElementById('registerBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const spinner = btn.querySelector('.loading-spinner');
+            
+            btn.disabled = false;
+            btnText.style.display = 'block';
+            spinner.style.display = 'none';
+        }
+
+        // Event listeners
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            
+            if (password) {
+                const result = checkPasswordStrength(password);
+                strengthDiv.textContent = `Şifre gücü: ${result.message}`;
+                strengthDiv.className = `password-strength ${result.class}`;
+            } else {
+                strengthDiv.textContent = '';
+            }
+        });
+
+      document.getElementById('phone').addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, '');
+        if (value.length > 0) {
+          if (value.startsWith('0')) {
+            value = value.substring(1);
+          }
+          if (value.length >= 10) {
+            value = value.substring(0, 10);
+          }
+                this.value = value.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+            }
+        });
+
+
+        // Üye numarası otomatik oluşturma
+        document.getElementById('memberNumber').addEventListener('input', function() {
+            let value = this.value.toUpperCase();
+            if (!value.startsWith('UYE')) {
+                value = 'UYE' + value.replace(/UYE/g, '');
+            }
+            this.value = value;
+        });
+
+        // Form submit event
+        document.getElementById('memberRegisterForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Form submit öncesi son kontrol
+            if (!validateForm()) {
+                showAlert('Lütfen tüm alanları doğru şekilde doldurun!', 'error');
+                return;
+            }
+
+            
+
+            // Swagger'a göre tüm alanları gönder (formatına uygun)
+            const birthDateValue = document.getElementById('birthDate').value;
+            
+            // Swagger'a göre dogumTarihi ISO 8601 formatında olmalı
+            let dogumTarihiFormatted = '';
+            if (birthDateValue) {
+                // YYYY-MM-DD formatından ISO 8601'e çevir (Swagger örneği: "2025-11-01T19:29:57.5822")
+                dogumTarihiFormatted = birthDateValue + 'T00:00:00.0000';
+            }
+            
+            const formData = {
+                ad: document.getElementById('firstName').value.trim(),
+                soyad: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                telefon: document.getElementById('phone').value.replace(/\D/g, ''),
+                dogumTarihi: dogumTarihiFormatted, // Swagger formatı: "2025-11-01T19:29:57.5822"
+                cinsiyet: document.getElementById('gender').value || '',
+                adres: document.getElementById('address').value.trim(),
+                // uyelikTuru kaldırıldı - paket seçildiğinde belirlenecek
+                uyeNumarasi: document.getElementById('memberNumber').value.trim(),
+                sifre: document.getElementById('password').value
+            };
+
+            try {
+                showLoading();
+                
+                console.log('🔍 Üye kayıt API çağrısı başlatılıyor...');
+                console.log('📤 Gönderilecek Form Data:', formData);
+                console.log('📤 Form Data (JSON String):', JSON.stringify(formData, null, 2));
+                console.log('🌐 API Endpoint: /api/Uye/kayit');
+                
+                const response = await api.uyeKayit(formData);
+                
+                // Detaylı response loglama
+                console.log('📥 API Response Status: 200 OK');
+                console.log('📦 API Response Data:', response);
+                console.log('📋 API Response Data (JSON):', JSON.stringify(response, null, 2));
+                
+                // Üyelik türü artık gösterilmiyor (paket seçildiğinde belirlenecek)
+                console.log('✅ Üye kayıt başarılı!');
+                console.log('👤 Üye Bilgileri:', {
+                    id: response.id || response.uye?.id,
+                    ad: response.ad || response.uye?.ad,
+                    soyad: response.soyad || response.uye?.soyad,
+                    email: response.email || response.uye?.email,
+                    telefon: response.telefon || response.uye?.telefon,
+                    uyeNumarasi: response.uyeNumarasi || response.uye?.uyeNumarasi,
+                    kayitTarihi: response.kayitTarihi || response.uye?.kayitTarihi,
+                    durum: response.durum || response.uye?.durum || response.aktif !== undefined ? (response.aktif ? 'Aktif' : 'Pasif') : 'Aktif'
+                });
+                
+                // API'den gelen gerçek üye bilgilerini kullan
+                const registrationData = {
+                    id: response.id || response.uye?.id || Date.now(),
+                    ad: response.ad || response.uye?.ad || formData.ad,
+                    soyad: response.soyad || response.uye?.soyad || formData.soyad,
+                    email: response.email || response.uye?.email || formData.email,
+                    telefon: response.telefon || response.uye?.telefon || formData.telefon,
+                    dogumTarihi: response.dogumTarihi || response.uye?.dogumTarihi || formData.dogumTarihi,
+                    cinsiyet: response.cinsiyet || response.uye?.cinsiyet || formData.cinsiyet,
+                    adres: response.adres || response.uye?.adres || formData.adres,
+                    uyeNumarasi: response.uyeNumarasi || response.uye?.uyeNumarasi || formData.uyeNumarasi,
+                    kayitTarihi: response.kayitTarihi || response.uye?.kayitTarihi || new Date().toISOString(),
+                    // API'den gelen ek bilgiler
+                    uyelikBaslangicTarihi: response.uyelikBaslangicTarihi || response.uye?.uyelikBaslangicTarihi,
+                    uyelikBitisTarihi: response.uyelikBitisTarihi || response.uye?.uyelikBitisTarihi,
+                    durum: response.durum || response.uye?.durum || (response.aktif !== undefined ? (response.aktif ? 'Aktif' : 'Pasif') : 'Aktif'),
+                    // Tüm response data'yı sakla (debug için)
+                    _fullResponse: response
+                };
+                
+                // Mevcut kayıtları al
+                const existingRegistrations = JSON.parse(localStorage.getItem('memberRegistrations') || '[]');
+                existingRegistrations.push(registrationData);
+                
+                // localStorage'a kaydet
+                localStorage.setItem('memberRegistrations', JSON.stringify(existingRegistrations));
+                
+                console.log('📝 Üye kaydı localStorage\'a kaydedildi:', registrationData);
+                console.log('📝 API\'den gelen tam response:', response);
+                console.log('📝 localStorage\'da toplam kayıt sayısı:', existingRegistrations.length);
+                
+                // Response'u görsel olarak göster
+                const alertContainer = document.getElementById('alertContainer');
+                const responseDiv = document.createElement('div');
+                responseDiv.style.cssText = 'background: #f0f9ff; border: 2px solid #0ea5e9; border-radius: 10px; padding: 15px; margin-top: 15px;';
+                responseDiv.innerHTML = `
+                    <h4 style="color: #0c4a6e; margin-bottom: 10px;">📋 API Response Data:</h4>
+                    <pre style="background: white; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.85rem; max-height: 300px; overflow-y: auto;">${JSON.stringify(response, null, 2)}</pre>
+                `;
+                alertContainer.appendChild(responseDiv);
+                
+                showAlert(`Üye kaydı başarıyla oluşturuldu! Üye No: ${registrationData.uyeNumarasi}`, 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'member-login.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('💥 Üye kayıt hatası:', error);
+                console.error('💥 Error detayları:', {
+                    name: error.name,
+                    message: error.message,
+                    status: error.status,
+                    data: error.data,
+                    stackTrace: error.stackTrace,
+                    innerException: error.innerException,
+                    stack: error.stack
+                });
+                
+                // Hata detaylarını göster
+                const alertContainer = document.getElementById('alertContainer');
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 15px; margin-top: 15px;';
+                
+                // Inner exception'ı parse et (yeni backend formatını destekle)
+                let innerExceptionStr = 'Yok';
+                let innerExceptionStackTrace = 'Yok';
+                let sqlError = null;
+                let entries = null;
+                let exceptionType = null;
+                
+                if (error.innerException) {
+                    innerExceptionStr = typeof error.innerException === 'string' 
+                        ? error.innerException 
+                        : JSON.stringify(error.innerException, null, 2);
+                } else if (error.data?.innerException) {
+                    innerExceptionStr = typeof error.data.innerException === 'string'
+                        ? error.data.innerException
+                        : JSON.stringify(error.data.innerException, null, 2);
+                } else if (error.data?.InnerException) {
+                    // C# PascalCase
+                    innerExceptionStr = typeof error.data.InnerException === 'string'
+                        ? error.data.InnerException
+                        : JSON.stringify(error.data.InnerException, null, 2);
+                }
+                
+                // Inner exception stack trace
+                if (error.data?.innerExceptionStackTrace) {
+                    innerExceptionStackTrace = typeof error.data.innerExceptionStackTrace === 'string'
+                        ? error.data.innerExceptionStackTrace
+                        : JSON.stringify(error.data.innerExceptionStackTrace, null, 2);
+                }
+                
+                // SQL Error (yeni format)
+                if (error.data?.sqlError) {
+                    sqlError = error.data.sqlError;
+                }
+                
+                // Entries (hangi entity'de hata olduğu)
+                if (error.data?.entries) {
+                    entries = error.data.entries;
+                }
+                
+                // Exception type
+                if (error.data?.exceptionType) {
+                    exceptionType = error.data.exceptionType;
+                }
+                
+                // Stack trace
+                let stackTraceStr = error.stackTrace || error.data?.stackTrace || error.data?.StackTrace || 'Yok';
+                if (stackTraceStr !== 'Yok' && typeof stackTraceStr !== 'string') {
+                    stackTraceStr = JSON.stringify(stackTraceStr, null, 2);
+                }
+                
+                let errorDetails = {
+                    status: error.status || 'N/A',
+                    message: error.message || 'Bilinmeyen hata',
+                    error: error.data?.error || error.data?.message || 'Detay yok',
+                    stackTrace: stackTraceStr,
+                    innerException: innerExceptionStr,
+                    innerExceptionStackTrace: innerExceptionStackTrace,
+                    sqlError: sqlError,
+                    entries: entries,
+                    exceptionType: exceptionType,
+                    fullErrorData: error.data || {}
+                };
+                
+                errorDiv.innerHTML = `
+                    <h3 style="color: #991b1b; margin-bottom: 10px;">❌ Kayıt Hatası Detayları</h3>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 10px;">
+                        <p><strong>Hata Durumu:</strong> ${errorDetails.status}</p>
+                        <p><strong>Mesaj:</strong> ${errorDetails.message}</p>
+                        <p><strong>Backend Hatası:</strong> ${errorDetails.error}</p>
+                        ${errorDetails.exceptionType ? `<p><strong>Exception Tipi:</strong> <code>${errorDetails.exceptionType}</code></p>` : ''}
+                        
+                        ${errorDetails.sqlError ? `
+                            <div style="margin-top: 15px; padding: 12px; background: #fff7ed; border-left: 4px solid #f59e0b; border-radius: 4px;">
+                                <p style="font-weight: 600; color: #92400e; margin-bottom: 8px;">🔶 SQL Veritabanı Hatası:</p>
+                                <p><strong>Error Number:</strong> ${errorDetails.sqlError.number || 'N/A'}</p>
+                                <p><strong>Severity:</strong> ${errorDetails.sqlError.severity || 'N/A'}</p>
+                                <p><strong>Server:</strong> ${errorDetails.sqlError.server || 'N/A'}</p>
+                                <p style="margin-top: 8px;"><strong>SQL Mesajı:</strong><br><code style="font-size: 0.85rem; word-break: break-all; background: #fff; padding: 6px; border-radius: 3px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.sqlError.message || 'N/A'}</code></p>
+                                ${errorDetails.sqlError.errors && errorDetails.sqlError.errors.length > 0 ? `
+                                    <details style="margin-top: 8px;">
+                                        <summary style="cursor: pointer; font-weight: 600; color: #92400e;">📋 Tüm SQL Error Detayları</summary>
+                                        <pre style="background: #fff; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 0.75rem; max-height: 200px; overflow-y: auto; margin-top: 5px;">${JSON.stringify(errorDetails.sqlError.errors, null, 2)}</pre>
+                                    </details>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        
+                        ${errorDetails.entries && errorDetails.entries.length > 0 ? `
+                            <div style="margin-top: 15px; padding: 12px; background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 4px;">
+                                <p style="font-weight: 600; color: #1e40af; margin-bottom: 8px;">📦 Etkilenen Entity:</p>
+                                ${errorDetails.entries.map(entry => `
+                                    <p><strong>Entity Type:</strong> <code>${entry.entityType || 'N/A'}</code></p>
+                                    <p><strong>State:</strong> <code>${entry.state || 'N/A'}</code></p>
+                                    ${entry.properties && entry.properties.length > 0 ? `
+                                        <details style="margin-top: 5px;">
+                                            <summary style="cursor: pointer; font-weight: 600; color: #1e40af;">🔍 Entity Properties</summary>
+                                            <pre style="background: #fff; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 0.75rem; max-height: 150px; overflow-y: auto; margin-top: 5px;">${JSON.stringify(entry.properties, null, 2)}</pre>
+                                        </details>
+                                    ` : ''}
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        ${errorDetails.innerException !== 'Yok' ? `
+                            <div style="margin-top: 15px; padding: 12px; background: #fee2e2; border-left: 4px solid #dc2626; border-radius: 4px;">
+                                <p style="font-weight: 600; color: #991b1b; margin-bottom: 8px;">🔴 Inner Exception (ASIL HATA):</p>
+                                <code style="font-size: 0.85rem; word-break: break-all; background: #fff; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 300px; overflow-y: auto;">${errorDetails.innerException}</code>
+                                ${errorDetails.innerExceptionStackTrace !== 'Yok' ? `
+                                    <details style="margin-top: 8px;">
+                                        <summary style="cursor: pointer; font-weight: 600; color: #991b1b;">📍 Inner Exception Stack Trace</summary>
+                                        <code style="font-size: 0.75rem; word-break: break-all; background: #fff; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.innerExceptionStackTrace}</code>
+                                    </details>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        
+                        ${errorDetails.stackTrace !== 'Yok' ? `
+                            <details style="margin-top: 10px;">
+                                <summary style="cursor: pointer; font-weight: 600; color: #991b1b;">📋 Stack Trace</summary>
+                                <code style="font-size: 0.75rem; word-break: break-all; background: #f3f4f6; padding: 8px; border-radius: 4px; display: block; white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-top: 5px;">${errorDetails.stackTrace}</code>
+                            </details>
+                        ` : ''}
+                    </div>
+                    <details>
+                        <summary style="cursor: pointer; color: #991b1b; font-weight: 600; margin-bottom: 10px;">📋 Tüm Hata Detayları (JSON)</summary>
+                        <pre style="background: #f9fafb; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.8rem; max-height: 300px; overflow-y: auto; margin-top: 10px;">${JSON.stringify(errorDetails.fullErrorData, null, 2)}</pre>
+                    </details>
+                    <details style="margin-top: 10px;">
+                        <summary style="cursor: pointer; color: #991b1b; font-weight: 600; margin-bottom: 10px;">📤 Gönderilen Form Verisi</summary>
+                        <pre style="background: #f9fafb; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 0.8rem; max-height: 200px; overflow-y: auto; margin-top: 10px;">${JSON.stringify(formData, null, 2)}</pre>
+                    </details>
+                `;
+                alertContainer.appendChild(errorDiv);
+                
+                // Backend hatası veya ağ hatası kontrolü
+                if (error.status === 500) {
+                    console.log('⚠️ Backend 500 hatası tespit edildi');
+                    
+                    // Inner exception varsa onu göster, yoksa genel mesajı göster
+                    let alertMsg = `❌ Backend Hatası (500): ${error.data?.error || error.message}`;
+                    
+                    if (innerExceptionStr !== 'Yok') {
+                        alertMsg += `\n\n🔴 ASIL HATA: ${innerExceptionStr.substring(0, 250)}${innerExceptionStr.length > 250 ? '...' : ''}`;
+                    }
+                    
+                    if (sqlError) {
+                        alertMsg += `\n\n🔶 SQL Hatası (#${sqlError.number}): ${(sqlError.message || '').substring(0, 200)}`;
+                    }
+                    
+                    alertMsg += '\n\nDetaylar için aşağıya bakın.';
+                    
+                    showAlert(alertMsg, 'error');
+                } else if (error.message && error.message.includes('Failed to fetch')) {
+                    console.log('⚠️ Bağlantı hatası tespit edildi, fallback mekanizması devreye giriyor...');
+                    
+                    // Fallback durumunda form verilerini kullan ama API formatında
+                    const registrationData = {
+                        id: Date.now(), // Fallback ID
+                        ad: formData.ad,
+                        soyad: formData.soyad,
+                        email: formData.email,
+                        telefon: formData.telefon,
+                        dogumTarihi: formData.dogumTarihi,
+                        cinsiyet: formData.cinsiyet,
+                        adres: formData.adres,
+                        
+                        uyeNumarasi: formData.uyeNumarasi,
+                        kayitTarihi: new Date().toISOString(),
+                        // Fallback için varsayılan değerler
+                        uyelikBaslangicTarihi: new Date().toISOString(),
+                        uyelikBitisTarihi: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 gün sonra
+                        durum: 'Aktif',
+                        _isFallback: true,
+                        _error: error.message
+                    };
+                    
+                    // Mevcut kayıtları al
+                    const existingRegistrations = JSON.parse(localStorage.getItem('memberRegistrations') || '[]');
+                    existingRegistrations.push(registrationData);
+                    
+                    // localStorage'a kaydet
+                    localStorage.setItem('memberRegistrations', JSON.stringify(existingRegistrations));
+                    
+                    console.log('📝 Üye kaydı localStorage\'a kaydedildi (fallback):', registrationData);
+                    
+                    showAlert(`⚠️ Backend'e bağlanılamadı. Kayıt localStorage'a kaydedildi! Üye numaranız: ${registrationData.uyeNumarasi}`, 'warning');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'member-login.html';
+                    }, 3000);
+                    return;
+                } else {
+                    showAlert(error.message || 'Üye kaydı sırasında bir hata oluştu!', 'error');
+                }
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Real-time validation
+        document.querySelectorAll('input[required], select[required]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    clearFieldError(this.id);
+                }
+            });
+        });
+    </script>
+  </body>
+</html>

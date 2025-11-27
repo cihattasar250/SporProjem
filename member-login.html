@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Giriş - Spor Salonu Yönetim Sistemi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+            color: #333;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 50px;
+        border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo i {
+            font-size: 3rem;
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+      }
+
+      .form-group {
+            margin-bottom: 25px;
+      }
+
+        .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+            color: #333;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            z-index: 2;
+        }
+
+        .form-control {
+        width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+        font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fff;
+      }
+
+        .form-control:focus {
+        outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .form-control.error {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+      }
+
+      .login-btn {
+        width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        color: white;
+        border: none;
+            border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+      }
+
+        .login-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+      }
+
+      .back-btn {
+        width: 100%;
+        padding: 12px;
+            background: transparent;
+            color: #666;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+      }
+
+      .back-btn:hover {
+            background: #f8f9fa;
+            border-color: #4ecdc4;
+            color: #4ecdc4;
+        }
+
+        .info-text {
+        text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-text a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+        display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+        margin-bottom: 20px;
+            font-weight: 500;
+        display: none;
+      }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px;
+                margin: 20px;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-users"></i>
+            <h1>Üye Giriş</h1>
+            <p>Üye paneline erişim</p>
+      </div>
+
+        <div id="alertContainer"></div>
+
+      <form id="memberLoginForm">
+        <div class="form-group">
+                <label for="memberNumber">Üye Numarası</label>
+                <div class="input-group">
+                    <i class="fas fa-id-card"></i>
+          <input
+            type="text"
+            id="memberNumber"
+                        name="memberNumber" 
+                        class="form-control" 
+            placeholder="Üye numaranızı girin"
+            required
+                    >
+                </div>
+                <div class="error-message" id="memberNumberError"></div>
+        </div>
+
+        <div class="form-group">
+                <label for="memberPassword">Şifre</label>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            id="memberPassword"
+                        name="memberPassword" 
+                        class="form-control" 
+            placeholder="Şifrenizi girin"
+            required
+                    >
+                </div>
+                <div class="error-message" id="memberPasswordError"></div>
+        </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span class="btn-text">Giriş Yap</span>
+                <div class="loading-spinner"></div>
+        </button>
+      </form>
+
+      <button onclick="window.location.href='index.html'" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+      </button>
+
+      <p class="info-text">
+            Hesabınız yok mu?<br>
+            <a href="member-register.html">
+                <i class="fas fa-user-plus"></i> Üye Kayıt Ol
+            </a>
+      </p>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        let apiClient = null;
+
+        function getApiClient() {
+            if (apiClient) return apiClient;
+            
+            // Önce window.api'yi kontrol et
+            if (window.api) {
+                apiClient = window.api;
+            } 
+            // Sonra SporSalonuAPI sınıfını kontrol et
+            else if (typeof SporSalonuAPI !== 'undefined') {
+                apiClient = new SporSalonuAPI();
+                window.api = apiClient;
+            }
+            // Hiçbiri yoksa api.js henüz yüklenmemiş demektir
+            else {
+                console.error('❌ API henüz yüklenmedi! api.js dosyasını kontrol edin.');
+                return null;
+            }
+            
+            // Base URL'yi ayarla
+            if (apiClient && !apiClient.baseURL.includes('localhost')) {
+                apiClient.setApiBase('http://localhost:7080/api');
+                console.log('✅ API base URL ayarlandı:', apiClient.baseURL);
+            }
+            
+            return apiClient;
+        }
+
+        // Sayfa yüklendiğinde API'yi hazırla
+        document.addEventListener('DOMContentLoaded', function() {
+            // Biraz bekle ki api.js yüklensin
+            setTimeout(() => {
+                const client = getApiClient();
+                if (!client) {
+                    console.warn('⚠️ API henüz hazır değil, form gönderilirken tekrar denenilecek.');
+                } else {
+                    console.log('✅ API hazır:', client);
+                }
+            }, 100);
+        });
+        
+        // Form validasyonu
+        function validateForm() {
+            let isValid = true;
+            
+            // Üye numarası kontrolü
+            const memberNumber = document.getElementById('memberNumber').value.trim();
+            if (!memberNumber) {
+                showFieldError('memberNumber', 'Üye numarası zorunludur');
+                isValid = false;
+            } else if (memberNumber.length < 3) {
+                showFieldError('memberNumber', 'Üye numarası en az 3 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('memberNumber');
+            }
+
+            // Şifre kontrolü
+            const password = document.getElementById('memberPassword').value;
+            if (!password) {
+                showFieldError('memberPassword', 'Şifre zorunludur');
+                isValid = false;
+            } else if (password.length < 6) {
+                showFieldError('memberPassword', 'Şifre en az 6 karakter olmalıdır');
+                isValid = false;
+            } else {
+                clearFieldError('memberPassword');
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function clearFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            field.classList.remove('error');
+            errorElement.style.display = 'none';
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        function showLoading() {
+            const btn = document.getElementById('loginBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const spinner = btn.querySelector('.loading-spinner');
+            
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            spinner.style.display = 'block';
+        }
+
+        function hideLoading() {
+            const btn = document.getElementById('loginBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const spinner = btn.querySelector('.loading-spinner');
+            
+            btn.disabled = false;
+            btnText.style.display = 'block';
+            spinner.style.display = 'none';
+        }
+
+        // Form submit event
+        document.getElementById('memberLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Form validasyonu
+            if (!validateForm()) {
+                return;
+            }
+
+            const memberNumber = document.getElementById('memberNumber').value.trim();
+            const memberPassword = document.getElementById('memberPassword').value;
+
+            try {
+                showLoading();
+                
+                console.log('🔍 Üye giriş API çağrısı başlatılıyor...');
+                console.log('Giriş verisi:', { memberNumber, memberPassword });
+                
+                // API client'ı al
+                const client = getApiClient();
+                if (!client) {
+                    throw new Error('API yüklenemedi! Lütfen sayfayı yenileyin.');
+                }
+                
+                const response = await client.uyeGiris({
+                    uyeNumarasi: memberNumber,
+                    sifre: memberPassword
+                });
+
+                console.log('✅ Üye giriş başarılı:', response);
+                console.log('🔍 Response yapısı:', JSON.stringify(response, null, 2));
+                console.log('🔍 Token kontrolü:', {
+                    'response.token': response.token,
+                    'response.uye?.token': response.uye?.token,
+                    'response.data?.token': response.data?.token,
+                    'hasToken': !!(response.token || response.uye?.token || response.data?.token)
+                });
+                
+                // Token'ı farklı yerlerden almayı dene
+                const token = response.token || response.uye?.token || response.data?.token;
+                const uyeData = response.uye || response;
+                
+                if (token) {
+                    // Token ve üye bilgilerini kaydet
+                    localStorage.setItem('uyeToken', token);
+                    localStorage.setItem('userData', JSON.stringify(uyeData));
+                    localStorage.setItem('userType', 'member');
+                    
+                    // Token süresini sınırsız yap
+                    const tokenExpiry = new Date();
+                    tokenExpiry.setFullYear(tokenExpiry.getFullYear() + 10); // 10 yıl geçerli
+                    localStorage.setItem('uyeTokenExpiry', tokenExpiry.toISOString());
+                    
+                    // ⚠️ ÖNEMLİ: Başka kullanıcının üyelik sayaç verilerini kontrol et ve temizle
+                    // Eğer localStorage'da başka bir kullanıcıya ait sayaç bilgisi varsa temizle
+                    const currentUserMemberNumber = uyeData.uyeNumarasi || uyeData.uye?.uyeNumarasi;
+                    const storedMemberNumber = localStorage.getItem('membershipMemberNumber');
+                    
+                    if (storedMemberNumber && storedMemberNumber !== currentUserMemberNumber) {
+                        console.log('⚠️ Başka kullanıcının üyelik sayaç verileri bulundu, temizleniyor...', {
+                            stored: storedMemberNumber,
+                            current: currentUserMemberNumber
+                        });
+                        localStorage.removeItem('membershipEndDate');
+                        localStorage.removeItem('membershipStartDate');
+                        localStorage.removeItem('membershipExpired');
+                        localStorage.removeItem('membershipCancelled');
+                        localStorage.removeItem('selectedPackageDays');
+                        localStorage.removeItem('highestSelectedPackageDays');
+                        localStorage.removeItem('membershipMemberNumber');
+                    } else {
+                        console.log('✅ Üyelik sayaç verileri mevcut kullanıcıya ait veya yok, korunuyor');
+                    }
+                    
+                    console.log('✅ Üye token kaydedildi:', {
+                        token: token.substring(0, 20) + '...',
+                        uyeData: uyeData,
+                        localStorageToken: localStorage.getItem('uyeToken')?.substring(0, 20) + '...'
+                    });
+                    
+                    showAlert('Giriş başarılı! Üye sistemine yönlendiriliyorsunuz...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'member-system.html';
+                    }, 2000);
+                } else {
+                    console.error('❌ Token bulunamadı! Response:', response);
+                    showAlert('Giriş başarılı ancak token alınamadı! Lütfen tekrar deneyin.', 'error');
+                }
+
+            } catch (error) {
+                console.error('💥 Üye giriş hatası:', error);
+                console.error('💥 Error detayları:', {
+                    name: error.name,
+                    message: error.message,
+                    status: error.status,
+                    stack: error.stack
+                });
+                
+                // Hata mesajlarını backend'den gelen mesaja göre göster
+                let errorMessage = 'Giriş sırasında bir hata oluştu!';
+                
+                if (error.name === 'TypeError' && (error.message.includes('fetch') || error.message.includes('Failed to fetch'))) {
+                    errorMessage = 'Sunucuya bağlanılamadı! Backend sunucusunun çalıştığından emin olun.';
+                } else if (error.status === 401 || error.status === 400) {
+                    // Backend'den gelen mesajı kullan
+                    errorMessage = error.message || 'Yanlış üye numarası veya şifre!';
+                } else if (error.status === 500) {
+                    // 500 hatası için detaylı kontrol
+                    const errorData = error.data || {};
+                    const errorText = errorData.error || '';
+                    
+                    // Veritabanı kolon hatası kontrolü
+                    if (errorText.includes('Invalid column name') || errorText.includes('PaketBaslangicTarihi') || errorText.includes('PaketBitisTarihi') || errorText.includes('UyelikTuru')) {
+                        errorMessage = '⚠️ VERİTABANI HATASI!\n\n' +
+                            'SQL Server\'da eksik kolonlar var:\n' +
+                            '• PaketBaslangicTarihi\n' +
+                            '• PaketBitisTarihi\n' +
+                            '• UyelikTuru\n\n' +
+                            'ÇÖZÜM:\n' +
+                            '1. SQL Server Management Studio\'yu aç\n' +
+                            '2. fix-database-columns.sql dosyasını çalıştır\n' +
+                            '3. Backend\'i yeniden başlat\n' +
+                            '4. Tekrar dene';
+                    } else {
+                        errorMessage = 'Sunucu hatası! Lütfen daha sonra tekrar deneyin.\n\nHata: ' + (errorText || error.message);
+                    }
+                } else if (error.message) {
+                    errorMessage = error.message;
+                }
+                
+                showAlert(errorMessage, 'error');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        // Input event listeners for real-time validation
+        document.getElementById('memberNumber').addEventListener('input', function() {
+            if (this.value.trim()) {
+                clearFieldError('memberNumber');
+            }
+        });
+
+        document.getElementById('memberPassword').addEventListener('input', function() {
+            if (this.value) {
+                clearFieldError('memberPassword');
+            }
+        });
+    </script>
+  </body>
+</html>

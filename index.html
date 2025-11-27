@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spor Salonu Yönetim Sistemi</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 60px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 800px;
+        width: 90%;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 3rem;
+        color: #667eea;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .action-card {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: default;
+        border: 2px solid transparent;
+      }
+
+      .action-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        border-color: #667eea;
+      }
+
+      .action-card.admin {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        color: white;
+      }
+
+      .action-card.member {
+        background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        color: white;
+      }
+
+      .action-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        opacity: 0.9;
+      }
+
+      .action-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .action-description {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 120px;
+        justify-content: center;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .features {
+        margin-top: 40px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+      }
+
+      .features h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .feature {
+        text-align: center;
+        color: white;
+      }
+
+      .feature i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        opacity: 0.9;
+      }
+
+      .feature h4 {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+      }
+
+      .feature p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      .footer {
+        margin-top: 40px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer p {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .api-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ecdc4;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 30px;
+          margin: 20px;
+        }
+
+        .logo {
+          font-size: 2rem;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .action-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-dumbbell"></i>
+      </div>
+
+      <h1>Spor Salonu Yönetim Sistemi</h1>
+      <p class="subtitle">
+        Modern ve kullanıcı dostu spor salonu yönetim platformu.<br />
+        Admin ve üye işlemlerinizi kolayca yönetin.
+      </p>
+
+      <div class="action-grid">
+        <div class="action-card admin">
+          <div class="action-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="action-title">Admin Paneli</div>
+          <div class="action-description">
+            Yönetici girişi ve spor salonu yönetimi
+          </div>
+          <div class="action-buttons">
+            <a href="admin-login.html" class="btn btn-secondary">
+              <i class="fas fa-sign-in-alt"></i> Giriş Yap
+            </a>
+            <a
+              href="admin-register-temp.html"
+              class="btn btn-secondary"
+              style="display: none"
+            >
+              <i class="fas fa-user-plus"></i> Kayıt Ol
+            </a>
+          </div>
+        </div>
+
+        <div class="action-card member">
+          <div class="action-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="action-title">Üye Sistemi</div>
+          <div class="action-description">
+            Üye girişi ve kişisel spor takibi
+          </div>
+          <div class="action-buttons">
+            <a href="member-login.html" class="btn btn-secondary">
+              <i class="fas fa-sign-in-alt"></i> Giriş Yap
+            </a>
+            <a href="member-register.html" class="btn btn-secondary">
+              <i class="fas fa-user-plus"></i> Kayıt Ol
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Spor Salonu Yönetim Sistemi v2.0</p>
+        <div class="api-status">
+          <div class="status-indicator"></div>
+          <span>API Bağlantısı Aktif</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+      // Sayfa yüklendiğinde API durumu bilgisi göster
+      document.addEventListener("DOMContentLoaded", async () => {
+        const statusIndicator = document.querySelector(".status-indicator");
+        const statusText = document.querySelector(".api-status span");
+
+        // API'nin yüklendiğinden emin ol - biraz bekle
+        let apiInstance = null;
+        for (let i = 0; i < 10; i++) {
+          apiInstance = window.api || (typeof api !== "undefined" ? api : null);
+          if (apiInstance) break;
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+
+        // API yüklenmemişse veya giriş yapılmadıysa, API testini atla
+        if (!apiInstance) {
+          if (statusIndicator && statusText) {
+            statusIndicator.style.background = "#ffd93d";
+            statusText.textContent = "API Yükleniyor...";
+          }
+          console.log("⚠️ API henüz yüklenmedi, test atlanıyor");
+          return;
+        }
+
+        if (!apiInstance.checkAuth()) {
+          if (statusIndicator && statusText) {
+            statusIndicator.style.background = "#f1c40f"; // uyarı/sarı
+            statusText.textContent = "Giriş gerekmeden sınırlı mod";
+          }
+          console.log(
+            "ℹ️ Oturum yok: API testleri yetki gerektirdiği için atlandı"
+          );
+          return;
+        }
+
+        // API bağlantısını test et - basit bir endpoint kullan (login gerektirmeyen)
+        try {
+          console.log("🔍 API bağlantısı test ediliyor...");
+          // Token gerektirmeyen bir endpoint ile test et
+          const response = await fetch("http://localhost:7080/api/uye", {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (response.ok || response.status === 404) {
+            // 404 bile olsa backend çalışıyor demektir
+            console.log("✅ API bağlantısı başarılı");
+            if (statusIndicator && statusText) {
+              statusIndicator.style.background = "#4ecdc4";
+              statusText.textContent = "API Bağlantısı Aktif";
+            }
+          } else {
+            throw new Error(`HTTP ${response.status}`);
+          }
+        } catch (error) {
+          console.log("⚠️ API bağlantı kontrolü:", error?.message || error);
+          // "Oturumunuz sona ermiş" hatasını gösterme
+          if (
+            error?.message &&
+            !error.message.includes("Oturumunuz sona ermiş") &&
+            !error.message.includes("Failed to fetch")
+          ) {
+            if (statusIndicator && statusText) {
+              statusIndicator.style.background = "#ff6b6b";
+              statusText.textContent = "API Bağlantısı Hatası";
+            }
+          } else if (
+            error?.message &&
+            error.message.includes("Failed to fetch")
+          ) {
+            // Backend çalışmıyor
+            if (statusIndicator && statusText) {
+              statusIndicator.style.background = "#ff6b6b";
+              statusText.textContent = "Backend Kapalı";
+            }
+          } else {
+            // Diğer hatalar için sessizce geç
+            if (statusIndicator && statusText) {
+              statusIndicator.style.background = "#ffd93d";
+              statusText.textContent = "API Durumu Bilinmiyor";
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Giriş</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .login-container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .login-header h1 {
+        color: #333;
+        margin: 0;
+        font-size: 28px;
+      }
+
+      .login-header p {
+        color: #666;
+        margin: 10px 0 0 0;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .login-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Hata mesajı stilleri */
+      .error-message {
+        background-color: #fee;
+        color: #c33;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #c33;
+        display: none;
+        animation: slideIn 0.3s ease;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      /* Başarı mesajı stilleri */
+      .success-message {
+        background-color: #efe;
+        color: #363;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #363;
+        display: none;
+        animation: slideIn 0.3s ease;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      /* Loading animasyonu */
+      .loading {
+        display: none;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 15px;
+        padding: 12px;
+        background: linear-gradient(135deg, #4caf50, #45a049);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .home-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        text-decoration: none;
+        color: white;
+      }
+
+      /* Autocomplete popup'ını gizle */
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover,
+      input:-webkit-autofill:focus,
+      input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px white inset !important;
+        -webkit-text-fill-color: #333 !important;
+      }
+
+      /* Autocomplete dropdown'ını gizle */
+      input::-webkit-contacts-auto-fill-button,
+      input::-webkit-credentials-auto-fill-button {
+        visibility: hidden;
+        display: none !important;
+        pointer-events: none;
+        height: 0;
+        width: 0;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <h1>🔐 Admin Girişi</h1>
+        <p>Spor Proje Yönetim Sistemi</p>
+      </div>
+
+      <!-- Hata mesajı -->
+      <div id="errorMessage" class="error-message">
+        <strong>❌ Hata:</strong> <span id="errorText"></span>
+      </div>
+
+      <!-- Başarı mesajı -->
+      <div id="successMessage" class="success-message">
+        <strong>✅ Başarılı:</strong> <span id="successText"></span>
+      </div>
+
+      <form id="adminLoginForm" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="adminNumarasi">Admin Numarası:</label>
+          <input
+            type="text"
+            id="adminNumarasi"
+            data-lpignore="true"
+            data-form-type="other"
+            autocomplete="chrome-off"
+            placeholder="ADMIN001"
+            readonly
+            onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');"
+            onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'off');"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="sifre">Şifre:</label>
+          <input
+            type="password"
+            id="sifre"
+            data-lpignore="true"
+            data-form-type="other"
+            autocomplete="chrome-off"
+            placeholder="Şifrenizi girin"
+            readonly
+            onfocus="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');"
+            onmousedown="this.removeAttribute('readonly'); this.setAttribute('autocomplete', 'new-password');"
+            required
+          />
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">Giriş Yap</button>
+
+        <a href="index.html" class="home-btn">
+          <span>🏠</span>
+          Ana Sayfa
+        </a>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Giriş yapılıyor...</p>
+        </div>
+      </form>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+      // Sayfa yüklendiğinde autocomplete'i tamamen devre dışı bırak
+      document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('adminLoginForm');
+        const adminNumarasiInput = document.getElementById('adminNumarasi');
+        const sifreInput = document.getElementById('sifre');
+        
+        // Form'a autocomplete="off" ekle
+        form.setAttribute('autocomplete', 'off');
+        form.setAttribute('data-lpignore', 'true');
+        
+        // Input alanlarına readonly ekle (autocomplete'i engellemek için)
+        adminNumarasiInput.setAttribute('readonly', 'readonly');
+        adminNumarasiInput.setAttribute('autocomplete', 'chrome-off');
+        adminNumarasiInput.setAttribute('data-lpignore', 'true');
+        adminNumarasiInput.setAttribute('data-form-type', 'other');
+        
+        sifreInput.setAttribute('readonly', 'readonly');
+        sifreInput.setAttribute('autocomplete', 'chrome-off');
+        sifreInput.setAttribute('data-lpignore', 'true');
+        sifreInput.setAttribute('data-form-type', 'other');
+        
+        // Focus olduğunda readonly'i kaldır
+        adminNumarasiInput.addEventListener('focus', function() {
+          this.removeAttribute('readonly');
+          this.setAttribute('autocomplete', 'off');
+        });
+        
+        sifreInput.addEventListener('focus', function() {
+          this.removeAttribute('readonly');
+          this.setAttribute('autocomplete', 'new-password');
+        });
+        
+        // Mouse tıklamasında readonly'i kaldır
+        adminNumarasiInput.addEventListener('mousedown', function() {
+          this.removeAttribute('readonly');
+          this.setAttribute('autocomplete', 'off');
+        });
+        
+        sifreInput.addEventListener('mousedown', function() {
+          this.removeAttribute('readonly');
+          this.setAttribute('autocomplete', 'new-password');
+        });
+        
+        // Input alanlarına her tıklamada autocomplete'i devre dışı bırak
+        [adminNumarasiInput, sifreInput].forEach(input => {
+          input.addEventListener('click', function() {
+            this.setAttribute('autocomplete', 'off');
+            this.setAttribute('readonly', 'readonly');
+            setTimeout(() => {
+              this.removeAttribute('readonly');
+            }, 10);
+          });
+          
+          input.addEventListener('keydown', function() {
+            this.setAttribute('autocomplete', 'off');
+          });
+        });
+      });
+      
+      // DOM elementleri
+      const loginForm = document.getElementById("adminLoginForm");
+      const errorMessage = document.getElementById("errorMessage");
+      const errorText = document.getElementById("errorText");
+      const successMessage = document.getElementById("successMessage");
+      const successText = document.getElementById("successText");
+      const loading = document.getElementById("loading");
+      const loginBtn = document.getElementById("loginBtn");
+
+      // Mesajları temizle
+      function clearMessages() {
+        errorMessage.classList.remove("show");
+        successMessage.classList.remove("show");
+      }
+
+      // Hata mesajını göster
+      function showError(message) {
+        clearMessages();
+        errorText.textContent = message;
+        errorMessage.classList.add("show");
+      }
+
+      // Başarı mesajını göster
+      function showSuccess(message) {
+        clearMessages();
+        successText.textContent = message;
+        successMessage.classList.add("show");
+      }
+
+      // Loading durumunu yönet
+      function setLoading(isLoading) {
+        if (isLoading) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = "Giriş yapılıyor...";
+          loading.style.display = "block";
+        } else {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Giriş Yap";
+          loading.style.display = "none";
+        }
+      }
+
+      // Form submit eventi
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const adminNumarasi = document
+          .getElementById("adminNumarasi")
+          .value.trim();
+        const sifre = document.getElementById("sifre").value.trim();
+
+        // Boş alan kontrolü
+        if (!adminNumarasi || !sifre) {
+          showError("Hatalı giriş yaptınız!");
+          return;
+        }
+
+        setLoading(true);
+
+        try {
+          console.log("🔍 Admin giriş API çağrısı başlatılıyor...");
+          console.log("Giriş verisi:", { adminNumarasi, sifre });
+
+          const data = await api.adminGiris({
+            adminNumarasi: adminNumarasi,
+            sifre: sifre
+          });
+
+          console.log("📄 API Response Data:", data);
+          console.log("🔍 Response yapısı:", JSON.stringify(data, null, 2));
+          console.log("🔍 Token kontrolü:", {
+            'data.token': data.token,
+            'data.admin?.token': data.admin?.token,
+            'data.data?.token': data.data?.token,
+            'hasToken': !!(data.token || data.admin?.token || data.data?.token)
+          });
+
+          // Token'ı farklı yerlerden almayı dene
+          const token = data.token || data.admin?.token || data.data?.token;
+          const adminData = data.admin || data;
+
+          // Başarılı giriş
+          showSuccess(data.message || "Giriş başarılı!");
+
+          // Token'ı localStorage'a kaydet
+          if (token) {
+            localStorage.setItem("adminToken", token);
+            localStorage.setItem(
+              "adminInfo",
+              JSON.stringify({
+                id: adminData.id,
+                ad: adminData.ad,
+                soyad: adminData.soyad,
+                email: adminData.email,
+                telefon: adminData.telefon,
+                adminNumarasi: adminData.adminNumarasi,
+              })
+            );
+
+            // Token süresini sınırsız yap
+            const tokenExpiry = new Date();
+            tokenExpiry.setFullYear(tokenExpiry.getFullYear() + 10);
+            localStorage.setItem(
+              "adminTokenExpiry",
+              tokenExpiry.toISOString()
+            );
+
+            console.log("✅ Admin token kaydedildi:", {
+              token: token.substring(0, 20) + '...',
+              adminData: adminData,
+              localStorageToken: localStorage.getItem('adminToken')?.substring(0, 20) + '...'
+            });
+          } else {
+            console.error("❌ Admin token bulunamadı! Response:", data);
+            showError("Giriş başarılı ancak token alınamadı! Lütfen tekrar deneyin.");
+          }
+
+          // 2 saniye sonra admin paneline yönlendir
+          setTimeout(() => {
+            window.location.href = "admin-panel.html";
+          }, 2000);
+
+        } catch (error) {
+          console.error("❌ Admin giriş hatası:", error);
+          console.error("❌ Error details:", {
+            name: error.name,
+            message: error.message,
+            status: error.status,
+            data: error.data,
+            stack: error.stack
+          });
+
+          // Hata mesajlarını backend'den gelen mesaja göre göster
+          let errorMessage = "Giriş sırasında bir hata oluştu!";
+          
+          if (error.name === "TypeError" && (error.message.includes("fetch") || error.message.includes("Failed to fetch"))) {
+            errorMessage = "Sunucuya bağlanılamadı! Lütfen Node sunucusunun (http://localhost:3000) çalıştığından emin olun.";
+          } else if (error.status === 401 || error.status === 400) {
+            // Backend'den gelen mesajı göster
+            errorMessage = error.message || "Yanlış giriş yaptınız, tekrar deneyiniz.";
+          } else if (error.status === 500) {
+            errorMessage = error.message || "Sunucu hatası! Lütfen daha sonra tekrar deneyin.";
+          } else if (error.message) {
+            errorMessage = error.message;
+          }
+          
+          showError(errorMessage);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      // Sayfa yüklendiğinde token kontrolü - KALDIRILDI
+      // Otomatik yönlendirme kaldırıldı, kullanıcı isterse manuel olarak giriş yapabilir
+      // window.addEventListener('load', function() {
+      //     const token = localStorage.getItem('adminToken');
+      //     if (token) {
+      //         showSuccess('Zaten giriş yapmışsınız. Yönlendiriliyorsunuz...');
+      //     setTimeout(() => {
+      //             window.location.href = 'admin-panel.html';
+      //         }, 1500);
+      //     }
+      // });
+
+      // Enter tuşu ile form gönderme
+      document.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          loginForm.dispatchEvent(new Event("submit"));
+        }
+      });
+    </script>
+  </body>
+</html>

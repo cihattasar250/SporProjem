@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Spor Proje</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+      }
+
+      /* Header ve Navigation */
+      .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 15px 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .logo-icon {
+        font-size: 28px;
+        margin-right: 10px;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .nav-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-home {
+        background: linear-gradient(135deg, #4caf50, #45a049);
+        color: white;
+      }
+
+      .btn-logout {
+        background: linear-gradient(135deg, #f44336, #d32f2f);
+        color: white;
+      }
+
+      /* Ana Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px 20px;
+      }
+
+      /* Welcome Card */
+      .welcome-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .welcome-title {
+        font-size: 32px;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .welcome-subtitle {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      .admin-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+      }
+
+      .admin-info h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .info-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .info-value {
+        color: #333;
+        font-size: 16px;
+        margin-top: 5px;
+      }
+
+      /* Stats Cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .stat-number {
+        font-size: 36px;
+        font-weight: bold;
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        color: #666;
+        font-size: 16px;
+      }
+
+      
+
+      /* Footer */
+      .footer {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 20px 0;
+        margin-top: 50px;
+        text-align: center;
+        color: #666;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-container {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-buttons {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .welcome-title {
+          font-size: 24px;
+        }
+
+        .container {
+          padding: 20px 10px;
+        }
+      }
+
+      /* Üye Listesi */
+      .member-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin: 30px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .member-section h3 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      .member-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .member-card {
+        background: #f8f9ff;
+        border: 2px solid #e1e5e9;
+        border-radius: 15px;
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .member-card:hover {
+        border-color: #667eea;
+        transform: translateY(-2px);
+      }
+
+      .member-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .member-name {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      
+
+      .member-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .member-info-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .member-info-label {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 2px;
+      }
+
+      .member-info-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .member-performance {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+
+      .member-performance h4 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .performance-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .performance-label {
+        color: #666;
+      }
+
+      .performance-value {
+        font-weight: 600;
+        color: #333;
+      }
+
+      /* Loading Animation */
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header ve Navigation -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🏃‍♂️</span>
+          Spor Proje Admin
+        </div>
+
+        <div class="nav-buttons">
+          <button onclick="logout()" class="nav-btn btn-logout">
+            <span>🚪</span>
+            Çıkış Yap
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <div class="container">
+      <!-- Welcome Card -->
+      <div class="welcome-card">
+        <h1 class="welcome-title">🎉 Admin Paneline Hoş Geldiniz!</h1>
+        <p class="welcome-subtitle">Spor Proje Yönetim Sistemi</p>
+
+        <div class="admin-info">
+          <h3>👤 Admin Bilgileri</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Ad Soyad</div>
+              <div class="info-value" id="adminName">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Admin Numarası</div>
+              <div class="info-value" id="adminNumber">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Email</div>
+              <div class="info-value" id="adminEmail">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Telefon</div>
+              <div class="info-value" id="adminPhone">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Son Giriş</div>
+              <div class="info-value" id="lastLogin">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- İstatistikler -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-number" id="adminCount">-</div>
+          <div class="stat-label">Toplam Admin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏃‍♂️</div>
+          <div class="stat-number" id="memberCount">-</div>
+          <div class="stat-label">Toplam Üye</div>
+        </div>
+        <div class="stat-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+          <div class="stat-icon">👥</div>
+          <button onclick="openAddAdminModal()" class="nav-btn btn-home" style="margin-top:5px;">
+            Yeni Admin Ekle
+          </button>
+        </div>
+      </div>
+
+      <!-- Üye Listesi -->
+      <div class="member-section">
+        <h3>👥 Üyeler</h3>
+        <div class="member-list" id="memberList">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Üyeler yükleniyor...</p>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <!-- Loading -->
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Veriler yükleniyor...</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 Spor Proje Yönetim Sistemi. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+      // API base URL - Backend'den veri çekilecek (SQL öncelikli)
+      const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+
+      // Üyelik sayaçları için global değişkenler (en üstte tanımla)
+      let membershipCountersInterval = null;
+      let membersData = [];
+
+      // Sunucu durumu kontrol fonksiyonu
+      async function checkServerStatus() {
+        const baseUrl = API_BASE_URL.replace('/api', '') || 'http://localhost:7080';
+        try {
+          // Basit bir HEAD isteği gönder (daha hafif)
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 saniye timeout
+          
+          const response = await fetch(baseUrl, {
+            method: 'HEAD',
+            mode: 'no-cors', // CORS hatası olmasın
+            signal: controller.signal
+          });
+          
+          clearTimeout(timeoutId);
+          return { reachable: true, url: baseUrl };
+        } catch (e) {
+          // no-cors modunda response alamayız ama hata yoksa sunucu çalışıyor demektir
+          if (e.name === 'AbortError') {
+            return { reachable: false, error: 'Timeout', url: baseUrl };
+          }
+          // Diğer hatalar için de sunucuya ulaşılamıyor sayabiliriz
+          return { reachable: false, error: e.message, url: baseUrl };
+        }
+      }
+
+      // Sayfa yüklendiğinde çalışacak fonksiyonlar
+      window.addEventListener("load", function () {
+        console.log("🔍 Admin Panel - Sayfa yüklendi");
+        console.log("🔍 API_BASE_URL:", API_BASE_URL);
+        console.log("🔍 Admin Token:", localStorage.getItem("adminToken") ? "Var" : "Yok");
+        console.log("🔍 Admin Info:", localStorage.getItem("adminInfo"));
+
+        // Admin bilgilerini API'den yükle (istatistikler de dahil)
+        loadAdminInfo().catch(err => {
+          console.error("💥 Admin bilgileri yüklenirken hata:", err);
+        });
+
+        // Üye listesini yükle
+        loadMembers().catch(err => {
+          console.error("💥 Üye listesi yüklenirken hata:", err);
+        });
+      });
+
+      // Sayfa kapatıldığında interval'ı temizle
+      window.addEventListener("beforeunload", function () {
+        if (membershipCountersInterval) {
+          clearInterval(membershipCountersInterval);
+          membershipCountersInterval = null;
+        }
+      });
+
+      // Admin bilgilerini yükle
+      async function loadAdminInfo() {
+        try {
+          const token = localStorage.getItem("adminToken");
+
+          if (!token) {
+            console.log(
+              "⚠️ Token bulunamadı, giriş sayfasına yönlendiriliyor..."
+            );
+            alert("Lütfen önce admin girişi yapın!");
+            window.location.href = "admin-login.html";
+            return;
+          }
+
+          console.log("🔍 Admin panel API çağrısı yapılıyor...");
+          console.log("🔍 API URL:", `${API_BASE_URL}/Admin/panel`);
+          console.log("🔍 Token (ilk 30 karakter):", token.substring(0, 30) + '...');
+          
+          const response = await fetch(`${API_BASE_URL}/Admin/panel`, {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            mode: 'cors',
+            cache: 'no-cache'
+          });
+
+          console.log("📥 Admin panel response:", response.status, response.statusText);
+          console.log("📥 Response headers:", Object.fromEntries(response.headers.entries()));
+
+          if (response.ok) {
+            const data = await response.json();
+            console.log("✅ Admin panel verisi alındı:", data);
+            console.log("🔍 Admin data (ham):", data.admin);
+            console.log("🔍 İstatistikler:", data.istatistikler);
+
+            // Admin bilgilerini normalize et (hem camelCase hem PascalCase desteği)
+            let admin = null;
+            if (data.admin) {
+              // Backend'den gelen veriyi normalize et
+              admin = {
+                id: data.admin.id || data.admin.Id || data.admin.ID,
+                ad: data.admin.ad || data.admin.Ad || data.admin.AD,
+                soyad: data.admin.soyad || data.admin.Soyad || data.admin.SOYAD,
+                email: data.admin.email || data.admin.Email || data.admin.EMAIL,
+                telefon: data.admin.telefon || data.admin.Telefon || data.admin.TELEFON,
+                adminNumarasi: data.admin.adminNumarasi || data.admin.AdminNumarasi || data.admin.ADMINNUMARASI,
+                kayitTarihi: data.admin.kayitTarihi || data.admin.KayitTarihi || data.admin.KAYITTARIHI,
+                sonGirisTarihi: data.admin.sonGirisTarihi || data.admin.SonGirisTarihi || data.admin.SONGIRISTARIHI
+              };
+              
+              console.log("🔍 Admin bilgisi normalize edildi:", admin);
+            }
+
+            // Admin bilgilerini göster (normalize edilmiş veri ile)
+            // admin.id 0 olabilir, bu yüzden !== undefined kontrolü yap
+            if (admin && (admin.id !== undefined && admin.id !== null)) {
+              console.log("✅ Admin bilgisi mevcut, gösteriliyor...");
+              console.log("✅ Admin detayları:", admin);
+              
+              const adminName = `${admin.ad || ''} ${admin.soyad || ''}`.trim();
+              document.getElementById("adminName").textContent = adminName || 'Bilinmiyor';
+              document.getElementById("adminNumber").textContent = admin.adminNumarasi || "-";
+              document.getElementById("adminEmail").textContent = admin.email || "Lütfen email ekleyin";
+              document.getElementById("adminPhone").textContent = admin.telefon || "Lütfen telefon ekleyin";
+              
+              console.log("✅ Admin bilgileri DOM'a yazıldı:", {
+                name: adminName,
+                number: admin.adminNumarasi,
+                email: admin.email,
+                phone: admin.telefon
+              });
+
+              // Son giriş tarihini formatla
+              if (admin.sonGirisTarihi) {
+                try {
+                  const lastLogin = new Date(admin.sonGirisTarihi);
+                  if (!isNaN(lastLogin.getTime())) {
+                    document.getElementById("lastLogin").textContent =
+                      lastLogin.toLocaleString("tr-TR");
+                  } else {
+                    document.getElementById("lastLogin").textContent = "-";
+                  }
+                } catch (e) {
+                  console.error("⚠️ Tarih formatlama hatası:", e);
+                  document.getElementById("lastLogin").textContent = "-";
+                }
+              } else {
+                document.getElementById("lastLogin").textContent = "-";
+              }
+            } else {
+              console.warn("⚠️ Admin bilgisi yok veya geçersiz:", data.admin);
+              console.warn("⚠️ Normalize edilmiş admin:", admin);
+              // Admin bilgisi yoksa fallback'e geç
+              throw new Error("Admin bilgisi bulunamadı");
+            }
+
+            // İstatistikleri göster
+            if (data.istatistikler) {
+              document.getElementById("adminCount").textContent =
+                data.istatistikler.adminSayisi || 0;
+              document.getElementById("memberCount").textContent =
+                data.istatistikler.uyeSayisi || 0;
+            }
+          } else {
+            console.error("❌ Admin panel API hatası:", response.status);
+            
+            let errorText = '';
+            try {
+              const contentType = response.headers.get('content-type');
+              if (contentType && contentType.includes('application/json')) {
+                const errorData = await response.json();
+                errorText = errorData.message || JSON.stringify(errorData);
+              } else {
+                errorText = await response.text();
+              }
+            } catch (e) {
+              errorText = 'Hata mesajı alınamadı';
+            }
+            
+            console.error("❌ Hata detayı:", errorText);
+
+            // Fallback: Tüm adminleri çek ve token'dan ID'ye göre bul
+            try {
+              console.log("🔍 Fallback: Tüm adminler çekiliyor...");
+              const listResp = await fetch(`${API_BASE_URL}/admin`, { 
+                headers: { 
+                  "Content-Type": "application/json",
+                  ...(token && { "Authorization": `Bearer ${token}` })
+                } 
+              });
+              
+              if (listResp.ok) {
+                const list = await listResp.json();
+                console.log("🔍 Admin listesi alındı:", list.length, "admin");
+                
+                // Token'dan admin ID'sini çıkar
+                const tokenParts = token.split('-');
+                const adminId = tokenParts[tokenParts.length - 1];
+                console.log("🔍 Token'dan admin ID:", adminId);
+                
+                // Önce token ID'sine göre bul
+                let a = Array.isArray(list) ? list.find(admin => 
+                  (admin.id && admin.id.toString() === adminId) || 
+                  (admin.Id && admin.Id.toString() === adminId)
+                ) : null;
+                
+                // Bulunamazsa ilk admini al
+                if (!a && Array.isArray(list) && list.length > 0) {
+                  a = list[0];
+                  console.log("⚠️ Token ID'sine göre admin bulunamadı, ilk admin kullanılıyor");
+                }
+                
+                if (a) {
+                  console.log("✅ Fallback admin bulundu:", a);
+                  document.getElementById("adminName").textContent = 
+                    `${a.ad || a.Ad || ''} ${a.soyad || a.Soyad || ''}`.trim() || 'Bilinmiyor';
+                  document.getElementById("adminNumber").textContent = 
+                    a.adminNumarasi || a.AdminNumarasi || '-';
+                  document.getElementById("adminEmail").textContent = 
+                    a.email || a.Email || 'Lütfen email ekleyin';
+                  document.getElementById("adminPhone").textContent = 
+                    a.telefon || a.Telefon || 'Lütfen telefon ekleyin';
+                  
+                  if (a.sonGirisTarihi || a.SonGirisTarihi) {
+                    try {
+                      const lastLogin = new Date(a.sonGirisTarihi || a.SonGirisTarihi);
+                      if (!isNaN(lastLogin.getTime())) {
+                        document.getElementById("lastLogin").textContent = 
+                          lastLogin.toLocaleString('tr-TR');
+                      } else {
+                        document.getElementById("lastLogin").textContent = '-';
+                      }
+                    } catch (e) {
+                      document.getElementById("lastLogin").textContent = '-';
+                    }
+                  } else {
+                    document.getElementById("lastLogin").textContent = '-';
+                  }
+                } else {
+                  console.error("❌ Fallback: Hiç admin bulunamadı");
+                  document.getElementById("adminName").textContent = "Bilgi alınamadı";
+                  document.getElementById("adminNumber").textContent = "-";
+                  document.getElementById("adminEmail").textContent = "-";
+                  document.getElementById("adminPhone").textContent = "-";
+                  document.getElementById("lastLogin").textContent = "-";
+                }
+              } else {
+                console.error("❌ Fallback: Admin listesi alınamadı:", listResp.status);
+                throw new Error("Admin listesi alınamadı");
+              }
+            } catch (e) {
+              console.error("❌ Fallback hatası:", e);
+              document.getElementById("adminName").textContent = "Bilgi alınamadı";
+              document.getElementById("adminNumber").textContent = "-";
+              document.getElementById("adminEmail").textContent = "-";
+              document.getElementById("adminPhone").textContent = "-";
+              document.getElementById("lastLogin").textContent = "-";
+            }
+          }
+        } catch (error) {
+          console.error("💥 Admin bilgileri yükleme hatası:", error);
+          console.error("💥 Hata tipi:", error.name);
+          console.error("💥 Hata mesajı:", error.message);
+          console.error("💥 Hata stack:", error.stack);
+          
+          // Fallback: /api/admin listesinden oku
+          try {
+            console.log("🔍 Catch bloğu: Fallback admin listesi çekiliyor...");
+            const token = localStorage.getItem("adminToken") || localStorage.getItem("authToken");
+            const listResp = await fetch(`${API_BASE_URL}/admin`, { 
+              headers: { 
+                "Content-Type": "application/json",
+                ...(token && { "Authorization": `Bearer ${token}` })
+              } 
+            });
+            
+            if (listResp.ok) {
+              const list = await listResp.json();
+              console.log("🔍 Admin listesi alındı (catch):", list.length, "admin");
+              
+              // Token'dan admin ID'sini çıkar
+              let a = null;
+              if (token) {
+                const tokenParts = token.split('-');
+                const adminId = tokenParts[tokenParts.length - 1];
+                console.log("🔍 Token'dan admin ID (catch):", adminId);
+                
+                // Token ID'sine göre bul
+                a = Array.isArray(list) ? list.find(admin => 
+                  (admin.id && admin.id.toString() === adminId) || 
+                  (admin.Id && admin.Id.toString() === adminId)
+                ) : null;
+              }
+              
+              // Bulunamazsa ilk admini al
+              if (!a && Array.isArray(list) && list.length > 0) {
+                a = list[0];
+                console.log("⚠️ Token ID'sine göre admin bulunamadı (catch), ilk admin kullanılıyor");
+              }
+              
+              if (a) {
+                console.log("✅ Fallback admin bulundu (catch):", a);
+                document.getElementById("adminName").textContent = 
+                  `${a.ad || a.Ad || ''} ${a.soyad || a.Soyad || ''}`.trim() || 'Bilinmiyor';
+                document.getElementById("adminNumber").textContent = 
+                  a.adminNumarasi || a.AdminNumarasi || '-';
+                document.getElementById("adminEmail").textContent = 
+                  a.email || a.Email || 'Lütfen email ekleyin';
+                document.getElementById("adminPhone").textContent = 
+                  a.telefon || a.Telefon || 'Lütfen telefon ekleyin';
+                
+                if (a.sonGirisTarihi || a.SonGirisTarihi) {
+                  try {
+                    const lastLogin = new Date(a.sonGirisTarihi || a.SonGirisTarihi);
+                    if (!isNaN(lastLogin.getTime())) {
+                      document.getElementById("lastLogin").textContent = 
+                        lastLogin.toLocaleString('tr-TR');
+                    } else {
+                      document.getElementById("lastLogin").textContent = '-';
+                    }
+                  } catch (e) {
+                    document.getElementById("lastLogin").textContent = '-';
+                  }
+                } else {
+                  document.getElementById("lastLogin").textContent = '-';
+                }
+                return;
+              }
+            }
+          } catch (fallbackError) {
+            console.error("❌ Fallback hatası (catch):", fallbackError);
+          }
+          
+          // Tüm fallback'ler başarısız oldu
+          document.getElementById("adminName").textContent = "Bağlantı Hatası";
+          document.getElementById("adminNumber").textContent = "-";
+          document.getElementById("adminEmail").textContent = "-";
+          document.getElementById("adminPhone").textContent = "-";
+          document.getElementById("lastLogin").textContent = "-";
+          
+          // Kullanıcıya bilgi ver
+          console.error("❌ Admin bilgileri hiçbir kaynaktan alınamadı!");
+        }
+      }
+
+      // Üye listesini yükle
+      async function loadMembers() {
+        try {
+          console.log("🔍 Üye listesi yükleniyor...");
+          console.log("🔍 API_BASE_URL:", API_BASE_URL);
+          const token = localStorage.getItem("adminToken") || localStorage.getItem("authToken");
+          console.log("🔍 Token var mı:", !!token);
+          
+          // Backend endpoint'lerini dene - hem küçük hem büyük harf
+          let members = [];
+          
+          // Tek kaynak: Node backend birleşik liste
+          try {
+            const apiUrl = `${API_BASE_URL}/uye`;
+            console.log("🔍 API URL:", apiUrl);
+            console.log("🔍 Fetch başlatılıyor...");
+            
+            // Önce sunucu durumunu kontrol et
+            console.log("🔍 Sunucu durumu kontrol ediliyor...");
+            const serverStatus = await checkServerStatus();
+            console.log("🔍 Sunucu durumu:", serverStatus);
+            
+            if (!serverStatus.reachable) {
+              console.warn("⚠️ Sunucuya ulaşılamıyor:", serverStatus.error);
+              // Sunucu çalışmıyor ama yine de API çağrısını dene (belki sadece health check başarısız oldu)
+            }
+            
+            const response = await fetch(apiUrl, {
+              method: 'GET',
+              headers: { 
+                "Content-Type": "application/json",
+                ...(token && { "Authorization": `Bearer ${token}` })
+              },
+              mode: 'cors', // CORS açıkça belirt
+              cache: 'no-cache'
+            });
+            
+            console.log("🔍 Response alındı!");
+            console.log("🔍 Response status:", response.status, response.statusText);
+            console.log("🔍 Response headers:", Object.fromEntries(response.headers.entries()));
+            
+            if (response.ok) {
+              const data = await response.json();
+              console.log("🔍 Backend'den gelen veri (ham):", data);
+              console.log("🔍 Veri tipi:", Array.isArray(data) ? 'Array' : typeof data);
+              
+              // Veriyi al
+              let rawMembers = Array.isArray(data) ? data : (data.uye || data.members || []);
+              console.log("🔍 Ham üye listesi:", rawMembers);
+              console.log("🔍 Ham üye sayısı:", rawMembers.length);
+              
+              // Backend'den gelen veriyi normalize et (hem camelCase hem PascalCase desteği)
+              members = rawMembers.map((member) => {
+                if (!member) return null;
+                
+                // Normalize et
+                const normalized = {
+                  id: member.id || member.Id || member.ID || member.uyeId || member.UyeId || Date.now(),
+                  ad: member.ad || member.Ad || member.AD || member.firstName || '',
+                  soyad: member.soyad || member.Soyad || member.SOYAD || member.lastName || '',
+                  email: member.email || member.Email || member.EMAIL || '',
+                  telefon: member.telefon || member.Telefon || member.TELEFON || member.phone || member.Phone || '',
+                  uyeNumarasi: member.uyeNumarasi || member.UyeNumarasi || member.UYENUMARASI || member.member_number || member.memberNumber || '',
+                  kayitTarihi: member.kayitTarihi || member.KayitTarihi || member.KAYITTARIHI || null,
+                  sonGirisTarihi: member.sonGirisTarihi || member.SonGirisTarihi || member.SONGIRISTARIHI || null,
+                  cinsiyet: member.cinsiyet || member.Cinsiyet || member.CINSIYET || null,
+                  dogumTarihi: member.dogumTarihi || member.DogumTarihi || member.DOGUMTARIHI || null,
+                  adres: member.adres || member.Adres || member.ADRES || null,
+                  aktif: member.aktif !== undefined ? member.aktif : (member.Aktif !== undefined ? member.Aktif : true),
+                  paket: member.paket || member.Paket || member.PAKET || null,
+                  paketBaslangicTarihi: member.paketBaslangicTarihi || member.PaketBaslangicTarihi || member.PAKETBASLANGICTARIHI || null,
+                  paketBitisTarihi: member.paketBitisTarihi || member.PaketBitisTarihi || member.PAKETBITISTARIHI || null,
+                  sayac: member.sayac || member.Sayac || member.SAYAC || 0
+                };
+                
+                return normalized;
+              }).filter(m => m !== null); // null değerleri filtrele
+              
+              console.log("🔍 Normalize edilmiş üyeler:", members);
+              console.log("🔍 Üye sayısı:", members.length);
+              
+              // Backend'den gelen veriyi kontrol et
+              if (members.length > 0) {
+                console.log("✅ Üyeler /api/uye (Node) alındı:", members.length, "üye");
+                console.log("✅ İlk üye (normalize edilmiş):", members[0]);
+              } else {
+                console.log("⚠️ Backend'den üye listesi boş geldi veya normalize edilemedi");
+                console.log("⚠️ Ham veri:", rawMembers);
+              }
+            } else {
+              let errorText = '';
+              let errorJson = null;
+              try {
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                  errorJson = await response.json();
+                  errorText = JSON.stringify(errorJson, null, 2);
+                } else {
+                  errorText = await response.text();
+                }
+              } catch (e) {
+                errorText = 'Hata mesajı alınamadı: ' + e.message;
+              }
+              console.error("❌ API hatası:", response.status, response.statusText);
+              console.error("❌ Hata detayı:", errorText);
+              console.error("❌ Hata JSON:", errorJson);
+              
+              const errorMessage = errorJson?.message || errorText || `${response.status} ${response.statusText}`;
+              document.getElementById("memberList").innerHTML =
+                `<div style="text-align: center; color: #f44336; padding: 40px; background: #fff3cd; border-radius: 10px; border: 2px solid #f44336;">
+                  <h3 style="color: #f44336; margin-bottom: 15px;">❌ Backend Hatası</h3>
+                  <p><strong>HTTP ${response.status}:</strong> ${response.statusText}</p>
+                  <p style="font-size: 0.9em; margin-top: 10px; color: #666;">${errorMessage}</p>
+                  <p style="font-size: 0.8em; margin-top: 15px; color: #999;">URL: ${apiUrl}</p>
+                  <button onclick="loadMembers()" style="margin-top: 15px; padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">🔄 Tekrar Dene</button>
+                </div>`;
+              return;
+            }
+          } catch (e) {
+            console.error("❌ /api/uye çağrısı başarısız:", e);
+            console.error("❌ Hata tipi:", e.name);
+            console.error("❌ Hata mesajı:", e.message);
+            console.error("❌ Hata stack:", e.stack);
+            console.error("❌ API URL:", `${API_BASE_URL}/uye`);
+            
+            // Sunucu durumunu tekrar kontrol et (hata durumunda)
+            const serverStatus = await checkServerStatus();
+            
+            // Detaylı hata mesajı oluştur
+            let errorDetails = '';
+            if (e.name === 'TypeError' && e.message.includes('Failed to fetch')) {
+              const serverStatusInfo = serverStatus.reachable 
+                ? '<span style="color: #4caf50;">✅ Sunucu çalışıyor</span>' 
+                : `<span style="color: #f44336;">❌ Sunucuya ulaşılamıyor</span> (${serverStatus.error || 'Bilinmeyen hata'})`;
+              
+              errorDetails = `
+                <h3 style="color: #f44336; margin-bottom: 15px;">❌ Sunucuya Bağlanılamıyor</h3>
+                <p style="margin-bottom: 15px;"><strong>Sunucu Durumu:</strong> ${serverStatusInfo}</p>
+                <p><strong>Olası Nedenler:</strong></p>
+                <ul style="text-align: left; display: inline-block; margin: 15px 0;">
+                  <li>Sunucu çalışmıyor olabilir (port 7080)</li>
+                  <li>CORS hatası olabilir</li>
+                  <li>Yanlış API URL'i kullanılıyor olabilir</li>
+                  <li>Firewall veya antivirüs engelliyor olabilir</li>
+                  <li>Network bağlantı sorunu olabilir</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Çözüm Adımları:</strong></p>
+                <ol style="text-align: left; display: inline-block; margin: 15px 0;">
+                  <li>Terminal/CMD'de proje klasörüne gidin</li>
+                  <li><code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">node server.js</code> komutunu çalıştırın</li>
+                  <li>Sunucunun <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">http://localhost:7080</code> adresinde çalıştığını kontrol edin</li>
+                  <li>Tarayıcı konsolunda (F12) CORS hatalarını kontrol edin</li>
+                  <li>Antivirüs/firewall ayarlarını kontrol edin</li>
+                </ol>
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; text-align: left;">
+                  <p style="margin: 5px 0;"><strong>🔍 Teknik Detaylar:</strong></p>
+                  <p style="margin: 5px 0; font-size: 0.85em;"><strong>API URL:</strong> <code>${API_BASE_URL}/uye</code></p>
+                  <p style="margin: 5px 0; font-size: 0.85em;"><strong>Sunucu URL:</strong> <code>${serverStatus.url}</code></p>
+                  <p style="margin: 5px 0; font-size: 0.85em;"><strong>Hata Tipi:</strong> ${e.name}</p>
+                  <p style="margin: 5px 0; font-size: 0.85em;"><strong>Hata Mesajı:</strong> ${e.message}</p>
+                  <p style="margin: 5px 0; font-size: 0.85em;"><strong>Zaman:</strong> ${new Date().toLocaleString('tr-TR')}</p>
+                </div>
+              `;
+            } else if (e.name === 'TypeError' && e.message.includes('NetworkError')) {
+              errorDetails = `
+                <h3 style="color: #f44336; margin-bottom: 15px;">❌ Ağ Hatası</h3>
+                <p>İnternet bağlantınızı kontrol edin veya sunucunun çalıştığından emin olun.</p>
+                <p style="font-size: 0.8em; margin-top: 15px; color: #999;">Hata: ${e.message}</p>
+              `;
+            } else {
+              errorDetails = `
+                <h3 style="color: #f44336; margin-bottom: 15px;">❌ Beklenmeyen Hata</h3>
+                <p><strong>Hata Tipi:</strong> ${e.name}</p>
+                <p><strong>Hata Mesajı:</strong> ${e.message}</p>
+                <p style="font-size: 0.8em; margin-top: 15px; color: #999;">Stack: ${e.stack?.substring(0, 200)}...</p>
+              `;
+            }
+            
+            document.getElementById("memberList").innerHTML =
+              `<div style="text-align: center; color: #f44336; padding: 40px; background: #fff3cd; border-radius: 10px; border: 2px solid #f44336; max-width: 600px; margin: 0 auto;">
+                ${errorDetails}
+                <button onclick="loadMembers()" style="margin-top: 20px; padding: 12px 24px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 16px;">🔄 Tekrar Dene</button>
+                <button onclick="window.location.reload()" style="margin-top: 10px; padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">🔄 Sayfayı Yenile</button>
+              </div>`;
+            
+            // Hata detaylarını console'a da yaz
+            console.error("💥 DETAYLI HATA BİLGİSİ:");
+            console.error("   - Hata Tipi:", e.name);
+            console.error("   - Hata Mesajı:", e.message);
+            console.error("   - API URL:", `${API_BASE_URL}/uye`);
+            console.error("   - API Base URL:", API_BASE_URL);
+            console.error("   - Token:", token ? 'Var (' + token.substring(0, 20) + '...)' : 'Yok');
+            console.error("   - Timestamp:", new Date().toISOString());
+          }
+          
+          // Sayac bilgisi zaten backend'den geldi (SQL'den çekildi)
+          // Her üye için sayac bilgisini kontrol et ve güncelle
+          members.forEach((member) => {
+            // SQL'den gelen sayac bilgisini kullan
+            if (member.sayac === undefined || member.sayac === null) {
+              member.sayac = 0;
+            }
+            
+            // Eğer sayac 0 ise ama paket bitiş tarihi varsa, sayacı hesapla
+            if (member.sayac === 0 && member.paketBitisTarihi) {
+              try {
+                const bitisTarihi = new Date(member.paketBitisTarihi);
+                if (!isNaN(bitisTarihi.getTime())) {
+                  const now = new Date();
+                  const kalanSaniye = Math.max(0, Math.floor((bitisTarihi - now) / 1000));
+                  member.sayac = kalanSaniye;
+                }
+              } catch (e) {
+                member.sayac = 0;
+              }
+            }
+          });
+          
+          // Üyeleri göster ve üstteki toplam üye sayısını güncelle
+          document.getElementById("memberCount").textContent = members.length || 0;
+          if (members.length > 0) {
+            displayMembers(members);
+          } else {
+            console.log("⚠️ Hiç üye bulunamadı");
+            displayMembers([]);
+          }
+          
+        } catch (error) {
+          console.error("💥 Üye listesi yükleme hatası:", error);
+          document.getElementById("memberList").innerHTML =
+            '<p style="text-align: center; color: #666; padding: 40px;">Üye listesi yüklenemedi. Backend sunucusunun çalıştığından emin olun.</p>';
+        }
+      }
+
+      // Üyeleri görüntüle
+      function displayMembers(members) {
+        const memberList = document.getElementById("memberList");
+
+        console.log("📋 Gösterilecek üyeler:", members);
+
+        // Tüm üyeleri göster (test filtreleme kaldırıldı - gerçek üyeler de gösterilsin)
+        const allMembers = members || [];
+
+        // Üye verilerini sakla (sayaçlar için)
+        membersData = allMembers;
+
+        if (allMembers.length === 0) {
+          memberList.innerHTML =
+            '<p style="text-align: center; color: #666; padding: 40px;">Henüz üye bulunmuyor.</p>';
+          // Sayaç interval'ını durdur
+          if (membershipCountersInterval) {
+            clearInterval(membershipCountersInterval);
+            membershipCountersInterval = null;
+          }
+          return;
+        }
+
+        try {
+          memberList.innerHTML = allMembers
+            .map((member) => {
+              // Paket ve sayaç bilgileri - Backend'den gelen veriyi normalize et
+              // ÖNCE paket alanını kontrol et (SQL'den gelen direkt değer)
+              let paket = null;
+            
+            // Paket alanını kontrol et - farklı formatları dene
+            // ÖNCE direkt paket alanını kontrol et (SQL'den gelen değer)
+            if (member.paket !== undefined && member.paket !== null) {
+              const paketDegeri = String(member.paket).trim();
+              // Boş string, null, undefined, 0 değerlerini filtrele
+              if (paketDegeri !== '' && paketDegeri !== '0' && paketDegeri !== 'null' && paketDegeri !== 'undefined' && paketDegeri !== 'NULL') {
+                paket = paketDegeri;
+              }
+            }
+            
+            // Eğer paket yoksa ama uyelikTuru varsa, uyelikTuru'yu paket olarak kullan
+            if (!paket && member.uyelikTuru) {
+              const uyelikTuruValue = String(member.uyelikTuru).trim();
+              const uyelikTuruMap = {
+                '1': '30',
+                '2': '45', 
+                '3': '60',
+                '4': '90',
+                '30': '30',
+                '45': '45',
+                '60': '60',
+                '90': '90',
+                '365': '365'
+              };
+              paket = uyelikTuruMap[uyelikTuruValue] || (uyelikTuruValue !== '0' && uyelikTuruValue !== '' ? uyelikTuruValue : null);
+            }
+            
+            // Diğer alternatif alan adlarını da kontrol et
+            if (!paket) {
+              if (member.UyelikTuru) {
+                const uyelikTuruValue = String(member.UyelikTuru).trim();
+                if (uyelikTuruValue !== '' && uyelikTuruValue !== '0') {
+                  paket = uyelikTuruValue;
+                }
+              }
+              if (!paket && member.paketAdi) {
+                paket = String(member.paketAdi).trim();
+              }
+            }
+            
+            // Paket tarihlerini kontrol et - farklı formatları dene
+            let paketBaslangicTarihi = member.paketBaslangicTarihi || member.PaketBaslangicTarihi || null;
+            let paketBitisTarihi = member.paketBitisTarihi || member.PaketBitisTarihi || null;
+            
+            // Tarih değerlerini temizle (null, undefined, boş string kontrolü)
+            if (paketBaslangicTarihi && (paketBaslangicTarihi === 'null' || paketBaslangicTarihi === 'undefined' || paketBaslangicTarihi === '')) {
+              paketBaslangicTarihi = null;
+            }
+            if (paketBitisTarihi && (paketBitisTarihi === 'null' || paketBitisTarihi === 'undefined' || paketBitisTarihi === '')) {
+              paketBitisTarihi = null;
+            }
+            
+            // Eğer paket yoksa ama tarih varsa, paket bilgisini tarihten hesapla
+            const tarihVarMi = paketBaslangicTarihi || paketBitisTarihi;
+            if (!paket && tarihVarMi) {
+              // Paket bitiş tarihinden başlangıç tarihine kadar olan gün sayısını hesapla
+              if (paketBaslangicTarihi && paketBitisTarihi) {
+                try {
+                  const baslangic = new Date(paketBaslangicTarihi);
+                  const bitis = new Date(paketBitisTarihi);
+                  if (!isNaN(baslangic.getTime()) && !isNaN(bitis.getTime())) {
+                    const gunFarki = Math.ceil((bitis - baslangic) / (1000 * 60 * 60 * 24));
+                    if (gunFarki > 0) {
+                      paket = gunFarki.toString();
+                    }
+                  }
+                } catch (e) {
+                  // Sessizce devam et
+                }
+              }
+            }
+            
+            // Paket bilgisini kontrol et - NULL, undefined, boş string veya 0 değerlerini filtrele
+            const paketVarMi = paket && paket !== '0' && paket !== 0 && paket !== '' && paket !== null && paket !== undefined;
+            
+            let sayac = member.sayac || 0;
+            
+            // Sayac yoksa ama paket bitiş tarihi varsa, sayacı hesapla
+            if (sayac === 0 && paketBitisTarihi) {
+              try {
+                const bitisTarihi = new Date(paketBitisTarihi);
+                if (!isNaN(bitisTarihi.getTime())) {
+                  const now = new Date();
+                  sayac = Math.max(0, Math.floor((bitisTarihi - now) / 1000));
+                  member.sayac = sayac; // Hesaplanan değeri kaydet
+                }
+              } catch (e) {
+                // Sessizce devam et
+              }
+            }
+            
+            // Sayaç formatla (saniye -> gün:saat:dakika:saniye)
+            let sayacFormatli = "";
+            if (sayac > 0) {
+              const gun = Math.floor(sayac / (24 * 60 * 60));
+              const saat = Math.floor((sayac % (24 * 60 * 60)) / (60 * 60));
+              const dakika = Math.floor((sayac % (60 * 60)) / 60);
+              const saniye = sayac % 60;
+              sayacFormatli = `${gun} gün ${saat.toString().padStart(2, '0')}:${dakika.toString().padStart(2, '0')}:${saniye.toString().padStart(2, '0')}`;
+            }
+            
+            // Üyelik süresi hesapla
+            let uyelikSuresi = "Bilinmiyor";
+            let uyelikDurumu = "";
+            let kalanGun = 0;
+            let uyelikRenk = "#666";
+            let bitisTarihi = null;
+            let baslangicTarihi = null;
+            
+            // Paket bilgilerini kontrol et - normalize edilmiş değerleri kullan
+            if (paketBaslangicTarihi || paketBitisTarihi) {
+              baslangicTarihi = paketBaslangicTarihi ? new Date(paketBaslangicTarihi) : null;
+              bitisTarihi = paketBitisTarihi ? new Date(paketBitisTarihi) : null;
+              
+              if (baslangicTarihi && bitisTarihi) {
+                const now = new Date();
+                kalanGun = Math.ceil((bitisTarihi - now) / (1000 * 60 * 60 * 24));
+                
+                const baslangicFormatted = baslangicTarihi.toLocaleDateString('tr-TR');
+                const bitisFormatted = bitisTarihi.toLocaleDateString('tr-TR');
+                
+                if (kalanGun > 0) {
+                  uyelikSuresi = `${kalanGun} gün kaldı`;
+                  uyelikDurumu = '<span style="color: #4caf50; font-weight: 600;">Aktif</span>';
+                  uyelikRenk = "#4caf50";
+                  uyelikSuresi += `<br><small style="color: #718096; font-size: 0.85rem;">(${baslangicFormatted} - ${bitisFormatted})</small>`;
+                } else {
+                  uyelikSuresi = "Süresi doldu";
+                  uyelikDurumu = '<span style="color: #f44336; font-weight: 600;">Süresi Dolmuş</span>';
+                  uyelikRenk = "#f44336";
+                  uyelikSuresi += `<br><small style="color: #718096; font-size: 0.85rem;">(${baslangicFormatted} - ${bitisFormatted})</small>`;
+                }
+              }
+            } else if (member.uyelikBaslangic || member.uyelikBitis || member.uyelikBaslangicTarihi || member.uyelikBitisTarihi || 
+                member.baslangicTarihi || member.bitisTarihi || member.membership_start || member.membership_end) {
+              const baslangic = member.uyelikBaslangic || member.uyelikBaslangicTarihi || member.baslangicTarihi || member.membership_start;
+              const bitis = member.uyelikBitis || member.uyelikBitisTarihi || member.bitisTarihi || member.membership_end;
+              
+              if (baslangic && bitis) {
+                baslangicTarihi = new Date(baslangic);
+                bitisTarihi = new Date(bitis);
+                const now = new Date();
+                
+                // Kalan gün sayısını hesapla
+                kalanGun = Math.ceil((bitisTarihi - now) / (1000 * 60 * 60 * 24));
+                
+                // Başlangıç ve bitiş tarihlerini formatla
+                const baslangicFormatted = baslangicTarihi.toLocaleDateString('tr-TR');
+                const bitisFormatted = bitisTarihi.toLocaleDateString('tr-TR');
+                
+                if (kalanGun > 0) {
+                  uyelikSuresi = `${kalanGun} gün kaldı`;
+                  uyelikDurumu = '<span style="color: #4caf50; font-weight: 600;">Aktif</span>';
+                  uyelikRenk = "#4caf50";
+                  
+                  // Kalan süreyi daha detaylı göster
+                  const kalanSaat = Math.ceil((bitisTarihi - now) / (1000 * 60 * 60));
+                  const kalanGunTam = Math.floor((bitisTarihi - now) / (1000 * 60 * 60 * 24));
+                  const kalanSaatTam = Math.floor(((bitisTarihi - now) % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                  
+                  uyelikSuresi = `${kalanGunTam} gün ${kalanSaatTam} saat kaldı`;
+                  uyelikSuresi += `<br><small style="color: #718096; font-size: 0.85rem;">(${baslangicFormatted} - ${bitisFormatted})</small>`;
+                } else {
+                  uyelikSuresi = "Süresi doldu";
+                  uyelikDurumu = '<span style="color: #f44336; font-weight: 600;">Süresi Dolmuş</span>';
+                  uyelikRenk = "#f44336";
+                  uyelikSuresi += `<br><small style="color: #718096; font-size: 0.85rem;">(${baslangicFormatted} - ${bitisFormatted})</small>`;
+                }
+              }
+            }
+
+            // Üyelik sayacı için data attribute'ları ekle
+            const counterDataAttr = `data-member-id="${member.id}" data-sayac="${sayac}" data-paket="${paket || ''}"`;
+
+            return `
+                    <div class="member-card" ${counterDataAttr}>
+                        <div class="member-header">
+                            <div class="member-name">${member.ad || ''} ${member.soyad || ''}</div>
+                            ${uyelikDurumu ? `<div style="margin-top: 5px;">${uyelikDurumu}</div>` : ''}
+                        </div>
+                        
+                        <div class="member-info">
+                            <div class="member-info-item">
+                                <div class="member-info-label"></div>
+                                <div class="member-info-value">${member.uyeNumarasi || member.member_number || '-'}</div>
+                            </div>
+                            <div class="member-info-item">
+                                <div class="member-info-label">Email</div>
+                                <div class="member-info-value">${member.email || "-"}</div>
+                            </div>
+                            <div class="member-info-item">
+                                <div class="member-info-label">Telefon</div>
+                                <div class="member-info-value">${member.telefon || member.phone || "-"}</div>
+                            </div>
+                            ${uyelikSuresi !== "Bilinmiyor" ? `
+                            <div class="member-info-item">
+                                <div class="member-info-label">Üyelik Süresi</div>
+                                <div class="member-info-value" style="color: ${uyelikRenk}; font-weight: 600;">
+                                  ${uyelikSuresi}
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                    </div>
+                `;
+            })
+            .join("");
+        } catch (error) {
+          console.error("💥 Üye kartları render hatası:", error);
+          memberList.innerHTML = '<p style="text-align: center; color: #f44336; padding: 40px;">Üye kartları gösterilirken bir hata oluştu. Lütfen sayfayı yenileyin.</p>';
+          return;
+        }
+
+        // Performans yükleme kaldırıldı
+
+        // Üyelik sayaçları kaldırıldı (paket ve kalan süre bilgileri kaldırıldı)
+        // startSayacCounters();
+      }
+
+      // Sayaç güncelleme fonksiyonu - MySQL'den veri çekerek
+      function startSayacCounters() {
+        // Önceki interval'ı durdur
+        if (membershipCountersInterval) {
+          clearInterval(membershipCountersInterval);
+          membershipCountersInterval = null;
+        }
+
+        // İlk güncellemeyi hemen yap
+        updateAllSayacCounters();
+
+        // Her saniye güncelle
+        membershipCountersInterval = setInterval(() => {
+          updateAllSayacCounters();
+        }, 1000);
+      }
+
+      // Tüm sayaçları güncelle - membersData'dan ve backend'den
+      async function updateAllSayacCounters() {
+        // Tüm üye kartlarını bul
+        const memberCards = document.querySelectorAll('.member-card[data-member-id]');
+        
+        // Önce membersData'dan sayac bilgilerini güncelle
+        memberCards.forEach((card) => {
+          const memberId = card.getAttribute('data-member-id');
+          const sayacElement = document.getElementById(`sayac-${memberId}`);
+          
+          if (!sayacElement) return;
+          
+          // membersData'dan üye bilgisini bul
+          const member = membersData.find(m => m.id && m.id.toString() === memberId.toString());
+          
+          let currentSayac = 0;
+          
+          if (member) {
+            // Önce SQL'den gelen sayac bilgisini kullan
+            if (member.sayac !== undefined && member.sayac !== null && member.sayac > 0) {
+              // SQL'den gelen sayac değerini kullan, ama her saniye azalt
+              const mevcutSayac = parseInt(card.getAttribute('data-sayac')) || member.sayac;
+              // Eğer sayac 0'dan büyükse, 1 saniye azalt
+              currentSayac = Math.max(0, mevcutSayac - 1);
+              member.sayac = currentSayac; // Güncellenmiş değeri kaydet
+            }
+            // Sayac yoksa veya 0 ise, paket bitiş tarihinden hesapla
+            else if (member.paketBitisTarihi) {
+              try {
+                const bitisTarihi = new Date(member.paketBitisTarihi);
+                if (!isNaN(bitisTarihi.getTime())) {
+                  const now = new Date();
+                  currentSayac = Math.max(0, Math.floor((bitisTarihi - now) / 1000));
+                  member.sayac = currentSayac; // Hesaplanan değeri kaydet
+                } else {
+                  currentSayac = 0;
+                }
+              } catch (e) {
+                currentSayac = 0;
+              }
+            } else {
+              currentSayac = 0;
+            }
+            
+            card.setAttribute('data-sayac', currentSayac);
+          } else {
+            // Fallback: mevcut sayac değerini kullan ve 1 saniye azalt
+            const mevcutSayac = parseInt(card.getAttribute('data-sayac')) || 0;
+            currentSayac = Math.max(0, mevcutSayac - 1);
+            card.setAttribute('data-sayac', currentSayac);
+          }
+          
+          // Sayaç formatla ve göster
+          if (currentSayac > 0) {
+            const gun = Math.floor(currentSayac / (24 * 60 * 60));
+            const saat = Math.floor((currentSayac % (24 * 60 * 60)) / (60 * 60));
+            const dakika = Math.floor((currentSayac % (60 * 60)) / 60);
+            const saniye = currentSayac % 60;
+            const sayacFormatli = `${gun} gün ${saat.toString().padStart(2, '0')}:${dakika.toString().padStart(2, '0')}:${saniye.toString().padStart(2, '0')}`;
+            
+            sayacElement.textContent = sayacFormatli;
+            
+            // Renk belirleme
+            if (gun <= 0 && saat <= 0 && dakika <= 0) {
+              sayacElement.style.color = '#f44336';
+              sayacElement.textContent = 'Süre Doldu';
+            } else if (gun <= 3) {
+              sayacElement.style.color = '#f44336';
+            } else if (gun <= 7) {
+              sayacElement.style.color = '#ff9800';
+            } else {
+              sayacElement.style.color = '#667eea';
+            }
+          } else {
+            // Paket var mı kontrol et - farklı alan adlarını kontrol et
+            const paket = member?.paket || member?.UyelikTuru || member?.uyelikTuru || member?.paketAdi || card.getAttribute('data-paket');
+            const paketBitisTarihi = member?.paketBitisTarihi || member?.PaketBitisTarihi;
+            const paketBaslangicTarihi = member?.paketBaslangicTarihi || member?.PaketBaslangicTarihi;
+            
+            // Paket bitiş tarihi varsa, sayacı hesapla
+            if (paketBitisTarihi && member) {
+              try {
+                const bitisTarihi = new Date(paketBitisTarihi);
+                if (!isNaN(bitisTarihi.getTime())) {
+                  const now = new Date();
+                  const hesaplananSayac = Math.max(0, Math.floor((bitisTarihi - now) / 1000));
+                  if (hesaplananSayac > 0) {
+                    member.sayac = hesaplananSayac;
+                    currentSayac = hesaplananSayac;
+                    card.setAttribute('data-sayac', currentSayac);
+                    
+                    // Sayacı formatla ve göster
+                    const gun = Math.floor(currentSayac / (24 * 60 * 60));
+                    const saat = Math.floor((currentSayac % (24 * 60 * 60)) / (60 * 60));
+                    const dakika = Math.floor((currentSayac % (60 * 60)) / 60);
+                    const saniye = currentSayac % 60;
+                    const sayacFormatli = `${gun} gün ${saat.toString().padStart(2, '0')}:${dakika.toString().padStart(2, '0')}:${saniye.toString().padStart(2, '0')}`;
+                    
+                    sayacElement.textContent = sayacFormatli;
+                    
+                    // Renk belirleme
+                    if (gun <= 0 && saat <= 0 && dakika <= 0) {
+                      sayacElement.style.color = '#f44336';
+                      sayacElement.textContent = 'Süre Doldu';
+                    } else if (gun <= 3) {
+                      sayacElement.style.color = '#f44336';
+                    } else if (gun <= 7) {
+                      sayacElement.style.color = '#ff9800';
+                    } else {
+                      sayacElement.style.color = '#667eea';
+                    }
+                    return; // Sayac gösterildi, devam etme
+                  }
+                }
+              } catch (e) {
+                // Hata durumunda devam et
+              }
+            }
+            
+            // Paket var ama sayac hesaplanamadı
+            if (paket || paketBaslangicTarihi || paketBitisTarihi) {
+              sayacElement.textContent = 'Hesaplanıyor...';
+              sayacElement.style.color = '#718096';
+            } else {
+              sayacElement.textContent = 'Paket seçilmemiş';
+              sayacElement.style.color = '#718096';
+            }
+          }
+        });
+        
+        // Her 10 saniyede bir üye listesini yeniden yükle (backend'den güncel sayac bilgilerini al)
+        const now = Date.now();
+        if (!window.lastSayacUpdate || now - window.lastSayacUpdate > 10000) {
+          window.lastSayacUpdate = now;
+          // Arka planda üye listesini yeniden yükle (sayac bilgileri ile birlikte)
+          loadMembers().catch(err => console.log('⚠️ Sayac güncelleme hatası:', err));
+        }
+      }
+
+      // Performans bölümü kaldırıldı
+
+      // Çıkış yapma fonksiyonu
+      function logout() {
+        if (confirm("Çıkış yapmak istediğinizden emin misiniz?")) {
+          // LocalStorage'ı temizle
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("adminInfo");
+
+          // Giriş sayfasına yönlendir
+          window.location.href = "admin-login.html";
+        }
+      }
+
+      // Klavye kısayolları
+      document.addEventListener("keydown", function (e) {
+        // Ctrl + L = Çıkış
+        if (e.ctrlKey && e.key === "l") {
+          e.preventDefault();
+          logout();
+        }
+      });
+
+      // Sayfa görünürlük değiştiğinde token kontrolü - Kaldırıldı
+      // Artık sınırsız oturum var, token kontrolü yok
+
+      // Modal için HTML ekle
+      const modalHTML = `
+            <div id="addAdminModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; padding: 20px;">
+                <div style="background: white; max-width: 500px; margin: 50px auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">👥 Yeni Admin Ekle</h2>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Ad:</label>
+                        <input type="text" id="newAdminAd" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Soyad:</label>
+                        <input type="text" id="newAdminSoyad" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Email:</label>
+                        <input type="email" id="newAdminEmail" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Telefon:</label>
+                        <input type="tel" id="newAdminTelefon" pattern="[0-9]*" inputmode="numeric" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Admin Numarası:</label>
+                        <input type="text" id="newAdminNumara" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Şifre:</label>
+                        <input type="password" id="newAdminSifre" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button onclick="saveNewAdmin()" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">💾 Kaydet</button>
+                        <button onclick="closeAddAdminModal()" style="flex: 1; padding: 12px; background: #f0f0f0; color: #333; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">❌ İptal</button>
+                    </div>
+                </div>
+            </div>
+        `;
+      document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+      function openAddAdminModal() {
+        const modal = document.getElementById("addAdminModal");
+        if (modal) {
+          modal.style.display = "flex";
+        }
+      }
+
+      function closeAddAdminModal() {
+        document.getElementById("addAdminModal").style.display = "none";
+      }
+
+      async function saveNewAdmin() {
+        const adminData = {
+          ad: document.getElementById("newAdminAd").value.trim(),
+          soyad: document.getElementById("newAdminSoyad").value.trim(),
+          email: document.getElementById("newAdminEmail").value.trim(),
+          telefon: document.getElementById("newAdminTelefon").value.trim(),
+          adminNumarasi: document.getElementById("newAdminNumara").value.trim(),
+          sifre: document.getElementById("newAdminSifre").value.trim(),
+        };
+
+        // Validasyon
+        if (
+          !adminData.ad ||
+          !adminData.soyad ||
+          !adminData.email ||
+          !adminData.telefon ||
+          !adminData.adminNumarasi ||
+          !adminData.sifre
+        ) {
+          alert("❌ Lütfen tüm alanları doldurun!");
+          return;
+        }
+
+        try {
+          console.log("🔍             Admin kayıt başlatılıyor...", adminData);
+
+          const response = await fetch(`${API_BASE_URL}/admin/kayit`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(adminData),
+          });
+
+          console.log("📥 Response status:", response.status);
+
+          // Response kontrolü - başarısız ise JSON okumadan önce kontrol et
+          if (!response.ok) {
+            let errorMessage = "Kayıt başarısız!";
+            try {
+              const errorData = await response.json();
+              errorMessage = errorData.message || errorMessage;
+            } catch (e) {
+              errorMessage = `Sunucu hatası: ${response.status} ${response.statusText}`;
+            }
+            alert("❌ " + errorMessage);
+            return;
+          }
+
+          const data = await response.json();
+          console.log("✅ Admin kayıt başarılı:", data);
+
+          alert("✅ Yeni admin başarıyla kaydedildi!");
+          closeAddAdminModal();
+
+          // Formu temizle
+          document.getElementById("newAdminAd").value = "";
+          document.getElementById("newAdminSoyad").value = "";
+          document.getElementById("newAdminEmail").value = "";
+          document.getElementById("newAdminTelefon").value = "";
+          document.getElementById("newAdminNumara").value = "";
+          document.getElementById("newAdminSifre").value = "";
+
+          // Sayfayı yenile
+          setTimeout(() => {
+            window.location.reload();
+          }, 500);
+        } catch (error) {
+          console.error("💥 Admin kayıt hatası:", error);
+
+          // Sunucu bağlantı hatası
+          if (error.message.includes("fetch") || error.name === "TypeError") {
+            alert(
+              "❌ Sunucuya bağlanılamıyor! Lütfen sunucunun çalıştığından emin olun.\n\nSunucuyu başlatmak için terminalde şu komutu çalıştırın:\nnode server.js"
+            );
+          } else {
+            alert("❌ Hata: " + error.message);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

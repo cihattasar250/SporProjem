@@ -1,0 +1,197 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Spor Salonu Üye Takip API",
+    "version": "1.0.0",
+    "description": "Üye kayıt, giriş, paket seçimi ve performans takibi uç noktaları."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:7080",
+      "description": "Yerel Geliştirme"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "AdminLoginRequest": {
+        "type": "object",
+        "properties": {
+          "adminNumarasi": { "type": "string", "example": "ADMIN001" },
+          "sifre": { "type": "string", "example": "123456" }
+        },
+        "required": ["adminNumarasi", "sifre"]
+      },
+      "MemberLoginRequest": {
+        "type": "object",
+        "properties": {
+          "uyeNumarasi": { "type": "string", "example": "UYE123456" },
+          "sifre": { "type": "string", "example": "123456" }
+        },
+        "required": ["uyeNumarasi", "sifre"]
+      },
+      "MemberRegisterRequest": {
+        "type": "object",
+        "properties": {
+          "ad": { "type": "string" },
+          "soyad": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "telefon": { "type": "string" },
+          "sifre": { "type": "string" },
+          "cinsiyet": { "type": "string" },
+          "dogumTarihi": { "type": "string", "format": "date" },
+          "adres": { "type": "string" },
+          "uyelikTuru": { "type": "integer", "description": "1-4 arası paket kodu" }
+        },
+        "required": ["ad", "soyad", "email", "telefon", "sifre"]
+      },
+      "PackageRequest": {
+        "type": "object",
+        "properties": {
+          "gun": { "type": "integer", "example": 30 },
+          "fiyat": { "type": "number", "example": 120 }
+        },
+        "required": ["gun", "fiyat"]
+      },
+      "PerformansRequest": {
+        "type": "object",
+        "properties": {
+          "tarih": { "type": "string", "format": "date" },
+          "kilo": { "type": "number" },
+          "vucutYagOrani": { "type": "number" },
+          "kasKutlesi": { "type": "number" },
+          "kardiyoSuresi": { "type": "integer" },
+          "notlar": { "type": "string" }
+        },
+        "required": ["tarih"]
+      }
+    }
+  },
+  "paths": {
+    "/api/admin/giris": {
+      "post": {
+        "summary": "Admin girişi",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AdminLoginRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Giriş başarılı"
+          },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    },
+    "/api/uye/giris": {
+      "post": {
+        "summary": "Üye girişi",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MemberLoginRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Giriş başarılı" },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    },
+    "/api/uye/kayit": {
+      "post": {
+        "summary": "Üye kaydı",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MemberRegisterRequest" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Kayıt başarılı" },
+          "400": { "description": "Hatalı istek" }
+        }
+      }
+    },
+    "/api/Uye/paket": {
+      "post": {
+        "summary": "Üyelik paketi seç",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PackageRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Paket kaydedildi" },
+          "400": { "description": "Geçersiz paket" },
+          "401": { "description": "Yetkisiz" }
+        }
+      },
+      "get": {
+        "summary": "Seçili paketi getir",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Paket bilgisi" },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    },
+    "/api/Uye/panel": {
+      "get": {
+        "summary": "Üye panel bilgileri",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Üye detayları" },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    },
+    "/api/PerformansTakibi": {
+      "post": {
+        "summary": "Performans kaydı ekle",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PerformansRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Kayıt başarılı" },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    },
+    "/api/PerformansTakibi/Panel": {
+      "get": {
+        "summary": "Performans kayıtlarını listele",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Kayıt listesi" },
+          "401": { "description": "Yetkisiz" }
+        }
+      }
+    }
+  }
+}
+

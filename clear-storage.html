@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Temizleme</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .info li {
+            margin-bottom: 5px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            transition: transform 0.2s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Storage Temizleme Aracı</h1>
+        
+        <div class="info">
+            <h3>Bu araç şunları temizler:</h3>
+            <ul>
+                <li>Admin Token (adminToken)</li>
+                <li>Üye Token (uyeToken)</li>
+                <li>Kullanıcı Verileri (userData)</li>
+                <li>Kullanıcı Türü (userType)</li>
+                <li>Admin Bilgileri (adminInfo)</li>
+                <li>Üye Kayıtları (memberRegistrations)</li>
+                <li>Giriş Aktiviteleri (memberLoginActivities)</li>
+            </ul>
+        </div>
+        
+        <div id="status"></div>
+        
+        <button class="btn btn-danger" onclick="clearAllStorage()">
+            🗑️ Tüm Storage'ı Temizle
+        </button>
+        
+        <button class="btn" onclick="checkStorage()">
+            🔍 Storage Durumunu Kontrol Et
+        </button>
+        
+        <button class="btn btn-success" onclick="goToHome()">
+            🏠 Ana Sayfaya Git
+        </button>
+        
+        <a href="index.html" class="back-btn">
+            ← Geri Dön
+        </a>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+        }
+        
+        function clearAllStorage() {
+            try {
+                // Tüm localStorage'ı temizle
+                localStorage.clear();
+                
+                // SessionStorage'ı da temizle
+                sessionStorage.clear();
+                
+                showStatus('✅ Tüm storage başarıyla temizlendi! Artık "Oturum süreniz dolmuş" mesajı gitmeli.', 'success');
+                
+                console.log('🧹 Storage temizlendi');
+                
+            } catch (error) {
+                showStatus('❌ Storage temizlenirken hata oluştu: ' + error.message, 'error');
+                console.error('Storage temizleme hatası:', error);
+            }
+        }
+        
+        function checkStorage() {
+            try {
+                let storageInfo = '📊 Storage Durumu:\n\n';
+                let hasData = false;
+                
+                // localStorage kontrolü
+                if (localStorage.length > 0) {
+                    storageInfo += '🗄️ LocalStorage:\n';
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const key = localStorage.key(i);
+                        const value = localStorage.getItem(key);
+                        storageInfo += `  • ${key}: ${value.substring(0, 50)}${value.length > 50 ? '...' : ''}\n`;
+                        hasData = true;
+                    }
+                } else {
+                    storageInfo += '🗄️ LocalStorage: Boş\n';
+                }
+                
+                // sessionStorage kontrolü
+                if (sessionStorage.length > 0) {
+                    storageInfo += '\n📋 SessionStorage:\n';
+                    for (let i = 0; i < sessionStorage.length; i++) {
+                        const key = sessionStorage.key(i);
+                        const value = sessionStorage.getItem(key);
+                        storageInfo += `  • ${key}: ${value.substring(0, 50)}${value.length > 50 ? '...' : ''}\n`;
+                        hasData = true;
+                    }
+                } else {
+                    storageInfo += '\n📋 SessionStorage: Boş\n';
+                }
+                
+                if (hasData) {
+                    showStatus(storageInfo, 'info');
+                } else {
+                    showStatus('✅ Storage tamamen temiz! Hiç veri yok.', 'success');
+                }
+                
+                console.log('Storage kontrolü tamamlandı');
+                
+            } catch (error) {
+                showStatus('❌ Storage kontrol edilirken hata oluştu: ' + error.message, 'error');
+                console.error('Storage kontrol hatası:', error);
+            }
+        }
+        
+        function goToHome() {
+            // Storage temizle
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // Ana sayfaya git
+            window.location.href = 'index.html';
+        }
+        
+        // Sayfa yüklendiğinde storage durumunu kontrol et
+        window.addEventListener('load', function() {
+            checkStorage();
+        });
+    </script>
+</body>
+</html>
