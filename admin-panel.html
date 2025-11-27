@@ -450,7 +450,7 @@
 
     <script>
       // API base URL - Backend'den veri çekilecek (SQL öncelikli)
-      const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+      const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
 
       // Üyelik sayaçları için global değişkenler (en üstte tanımla)
       let membershipCountersInterval = null;
@@ -458,7 +458,7 @@
 
       // Sunucu durumu kontrol fonksiyonu
       async function checkServerStatus() {
-        const baseUrl = API_BASE_URL.replace('/api', '') || 'http://localhost:7080';
+        const baseUrl = API_BASE_URL.replace('/api', '') || 'https://api-uicg.onrender.com';
         try {
           // Basit bir HEAD isteği gönder (daha hafif)
           const controller = new AbortController();
@@ -945,7 +945,7 @@
                 <ol style="text-align: left; display: inline-block; margin: 15px 0;">
                   <li>Terminal/CMD'de proje klasörüne gidin</li>
                   <li><code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">node server.js</code> komutunu çalıştırın</li>
-                  <li>Sunucunun <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">http://localhost:7080</code> adresinde çalıştığını kontrol edin</li>
+                  <li>Sunucunun <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">https://api-uicg.onrender.com</code> adresinde çalıştığını kontrol edin</li>
                   <li>Tarayıcı konsolunda (F12) CORS hatalarını kontrol edin</li>
                   <li>Antivirüs/firewall ayarlarını kontrol edin</li>
                 </ol>

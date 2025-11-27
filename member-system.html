@@ -1146,7 +1146,7 @@
             return;
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           // SQL'den sayac bilgisini çek
           const response = await fetch(`${apiBase}/Uye/sayac`, {
@@ -1386,7 +1386,7 @@
             
             // API'den güncel bilgileri çekmeye çalış
             try {
-              const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+              const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
               const response = await fetch(`${apiBase}/Uye/panel`, {
                 headers: {
                   'Authorization': `Bearer ${token}`,
@@ -1807,7 +1807,7 @@
         
         try {
           const token = localStorage.getItem('uyeToken');
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           // Token kontrolü
           if (!token || token === 'null' || token === 'undefined') {
@@ -2241,7 +2241,7 @@
           const token = localStorage.getItem('uyeToken');
           if (!token) return;
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           let highestSelectedDays = 0;
           
@@ -2499,7 +2499,7 @@
 
             console.log('📤 Performans verisi gönderiliyor:', performanceData);
 
-            const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+            const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
             const response = await fetch(`${apiBase}/Performans`, {
               method: 'POST',
               headers: {
@@ -2637,7 +2637,7 @@
 
             console.log('📋 Toplanan veri:', trainingData);
 
-            const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+            const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
             const apiUrl = `${apiBase}/Antrenman`;
             console.log('═══════════════════════════════════════════════════════');
             console.log('📤 ANTrenman verisi gönderiliyor!');
@@ -2760,7 +2760,7 @@
             return '<div class="empty-data">Giriş yapmanız gerekiyor!</div>';
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           const response = await fetch(`${apiBase}/Antrenman/Panel`, {
             headers: {
               'Authorization': `Bearer ${token}`,
@@ -2919,7 +2919,7 @@
               return;
             }
 
-            const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+            const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
             const apiUrl = `${apiBase}/Beslenme`;
             console.log('═══════════════════════════════════════════════════════');
             console.log('📤 Beslenme verisi gönderiliyor!');
@@ -3036,7 +3036,7 @@
             return '<div class="empty-data">Giriş yapmanız gerekiyor!</div>';
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           const response = await fetch(`${apiBase}/Beslenme/Panel`, {
             headers: {
               'Authorization': `Bearer ${token}`,
@@ -3154,7 +3154,7 @@
 
             console.log('📤 Hedef verisi gönderiliyor:', goalData);
 
-            const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+            const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
             const response = await fetch(`${apiBase}/Hedef`, {
               method: 'POST',
               headers: {
@@ -3261,7 +3261,7 @@
             return '<div class="empty-data">Giriş yapmanız gerekiyor!</div>';
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           const response = await fetch(`${apiBase}/Hedef/Panel`, {
             headers: {
               'Authorization': `Bearer ${token}`,
@@ -3345,7 +3345,7 @@
           }
 
           // API'den performans geçmişini çek
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           const response = await fetch(`${apiBase}/Performans/Panel`, {
             headers: {
               'Authorization': `Bearer ${token}`,
@@ -3746,7 +3746,7 @@
             return;
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           // Mevcut paket bilgisini kontrol et
           const paketResponse = await fetch(`${apiBase}/Uye/paket`, {
@@ -3861,7 +3861,7 @@
             return false;
           }
 
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           const requestBody = {
             gun: days,
@@ -4389,7 +4389,7 @@
           }
 
           // API'ye paket kaydı gönder
-          const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+          const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
           
           // Gün sayısına göre uyelik türünü belirle
           // 1 = Günlük, 2 = Haftalık, 3 = Aylık, 4 = Yıllık
@@ -4545,7 +4545,7 @@
           const userData = JSON.parse(localStorage.getItem('userData') || '{}');
           
           if (token && userData.uyeNumarasi) {
-            const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+            const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
             
             // Önce üyelik paketi endpoint'inden bilgi çekmeyi dene
             try {

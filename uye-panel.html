@@ -483,7 +483,7 @@
 
     <script>
         // API base URL - Backend'den veri çekilecek (SQL öncelikli)
-        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
         
         // Sayfa yüklendiğinde çalışacak fonksiyonlar
         window.addEventListener('load', function() {
@@ -637,7 +637,7 @@
                 const token = localStorage.getItem('uyeToken');
                 if (!token) return;
 
-                const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+                const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
                 
                 // Mevcut paket bilgisini kontrol et
                 const paketResponse = await fetch(`${apiBase}/Uye/paket`, {
@@ -715,7 +715,7 @@
                     return;
                 }
 
-                const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+                const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
                 
                 // Mevcut paket kontrolü
                 const paketResponse = await fetch(`${apiBase}/Uye/paket`, {
@@ -791,7 +791,7 @@
                     const token = localStorage.getItem('uyeToken');
                     if (!token) return;
                     
-                    const apiBase = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+                    const apiBase = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
                     
                     // SQL'den paket bitiş tarihini çek
                     const response = await fetch(`${apiBase}/Uye/paket`, {

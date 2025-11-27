@@ -258,7 +258,7 @@
 
     <script>
         // API base URL - Backend'den veri çekilecek (SQL öncelikli)
-        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'http://localhost:7080/api').replace(/\/+$/, '');
+        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'https://api-uicg.onrender.com/api').replace(/\/+$/, '');
         
         // Sayfa yüklendiğinde autocomplete'i tamamen devre dışı bırak - Admin login'deki gibi
         document.addEventListener('DOMContentLoaded', function() {

@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start Server + Edge",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PORT": "7080"
+      },
+      "serverReadyAction": {
+        "pattern": "Sunucu başlatıldı|🚀 Sunucu başlatıldı|Local adres",
+        "uriFormat": "http://localhost:7080",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Start Server (npm)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "serverReadyAction": {
+        "pattern": "Sunucu başlatıldı|🚀 Sunucu başlatıldı|Local adres",
+        "uriFormat": "http://localhost:7080",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Open index.html in Edge",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}",
+      "runtimeArgs": [
+        "--remote-debugging-port=9223",
+        "--remote-allow-origins=*"
+      ],
+      "timeout": 30000
+    }
+  ]
+}

@@ -1,20 +1,17 @@
 class SporSalonuAPI {
     constructor() {
-        // API tabanı dinamik: localStorage > query string > '/api' > 'http://localhost:7080/api'
+        // API tabanı dinamik: localStorage > query string > '/api' > 'https://api-uicg.onrender.com/api'
         const urlParams = new URLSearchParams(window.location.search);
         const qsApi = urlParams.get('api');
         const storedApi = (typeof localStorage !== 'undefined') ? localStorage.getItem('apiBaseUrl') : null;
-        const fallbackApi = 'http://localhost:7080/api';
+        const fallbackApi = 'https://api-uicg.onrender.com/api';
         this.baseURL = (storedApi && storedApi.trim()) || (qsApi && decodeURIComponent(qsApi)) || fallbackApi;
         this.token = null;
         this.defaultApiCandidates = [
             this.baseURL,
             storedApi,
             qsApi ? decodeURIComponent(qsApi) : null,
-            'http://localhost:7080/api',
-            'http://127.0.0.1:7080/api',
-            'http://localhost:7043/api',
-            'https://localhost:7043/api'
+            'https://api-uicg.onrender.com/api'
         ].filter(Boolean);
     }
 
@@ -502,7 +499,7 @@ class SporSalonuAPI {
     // Üye API Functions
     async uyeKayit(uyeData) {
         // Swagger endpoint formatı (büyük harf U)
-        // Swagger: http://localhost:7080/swagger/index.html -> POST /api/Uye/kayit
+        // Swagger: https://api-uicg.onrender.com/swagger/index.html -> POST /api/Uye/kayit
         
         console.log('🔍 uyeKayit fonksiyonu çağrıldı');
         console.log('📦 Uye Data:', uyeData);

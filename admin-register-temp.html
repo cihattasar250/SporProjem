@@ -193,7 +193,7 @@
     </div>
 
     <script>
-        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || (location.port === '3000' ? '/api' : 'http://localhost:7080/api')).replace(/\/+$/, '');
+        const API_BASE_URL = (localStorage.getItem('apiBaseUrl') || (location.port === '3000' ? '/api' : 'https://api-uicg.onrender.com/api')).replace(/\/+$/, '');
         
         const registerForm = document.getElementById('adminRegisterForm');
         const errorMessage = document.getElementById('errorMessage');
